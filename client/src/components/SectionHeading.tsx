@@ -1,31 +1,48 @@
 // client/src/components/SectionHeading.tsx
+import React from 'react';
+
 interface SectionHeadingProps {
-    badge: string;
+    sheetNumber: string; // e.g. "SHEET 01 / ABOUT"
     title: string;
     subtitle?: string;
+    annotation?: string; // Optional technical drawing note, e.g. "SCALE: 1:1" or "REF: ARCH-2026"
     align?: 'left' | 'center';
 }
 
-export const SectionHeading = ({
-    badge,
+export const SectionHeading: React.FC<SectionHeadingProps> = ({
+    sheetNumber,
     title,
     subtitle,
-    align = 'center',
-}: SectionHeadingProps) => {
+    annotation = 'REV. 02 // APPROVED FOR PROD',
+    align = 'left',
+}) => {
     return (
         <div
-            className={`mb-12 md:mb-16 ${align === 'center' ? 'text-center mx-auto' : 'text-left'
-                } max-w-3xl`}
+            className={`mb-12 md:mb-16 ${
+                align === 'center' ? 'text-center mx-auto' : 'text-left'
+            } max-w-4xl relative`}
         >
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3.5 text-xs font-mono font-medium tracking-wider uppercase text-cyan-400 bg-cyan-500/10 border border-cyan-400/30 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.15)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                {badge}
+            {/* Top Sheet Label Bar with hairline divider */}
+            <div className="flex items-center justify-between gap-4 pb-2 mb-3 border-b border-hairline font-mono text-[11px] uppercase tracking-blueprint text-muted select-none">
+                <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" />
+                    <span className="font-semibold text-ink">{sheetNumber}</span>
+                </div>
+                {annotation && (
+                    <span className="text-[10px] text-dim hidden sm:inline">
+                        [{annotation}]
+                    </span>
+                )}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4">
+
+            {/* Display Heading */}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-ink mb-3 leading-[1.15]">
                 {title}
             </h2>
+
+            {/* Subtitle / Drawing Scope */}
             {subtitle && (
-                <p className="text-zinc-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+                <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl font-sans">
                     {subtitle}
                 </p>
             )}

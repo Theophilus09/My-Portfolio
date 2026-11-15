@@ -1,86 +1,90 @@
 // client/src/sections/Projects.tsx
 import { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectRow } from '../components/ProjectRow';
 import { projectsData } from '../data/projects';
 import { type ProjectCategory } from '../types';
 
-const CATEGORIES: { label: string; value: ProjectCategory }[] = [
-    { label: 'All Projects', value: 'All' },
-    { label: 'React', value: 'React' },
-    { label: 'Web Apps', value: 'Web Apps' },
-    { label: 'Frontend', value: 'Frontend' },
-    { label: 'Open Source', value: 'Open Source' },
+const FILTER_TABS: { label: string; value: ProjectCategory }[] = [
+    { label: 'ALL SHEETS', value: 'All' },
+    { label: 'REACT', value: 'React' },
+    { label: 'FRONTEND', value: 'Frontend' },
+    { label: 'OPEN SOURCE', value: 'Open Source' },
 ];
 
 export const Projects = () => {
-    const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+    const [activeTab, setActiveTab] = useState<ProjectCategory>('All');
 
     const filteredProjects =
-        activeCategory === 'All'
+        activeTab === 'All'
             ? projectsData
-            : projectsData.filter((project) => project.category === activeCategory);
+            : projectsData.filter((project) => project.category === activeTab);
 
     return (
-        <section id="projects" className="py-20 md:py-28 border-t border-violet-500/15">
+        <section id="projects" className="py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                badge="Featured Work"
-                title="Frontend Applications & Interfaces"
-                subtitle="Selected interactive web applications, responsive single-page products, and open-source contributions."
+                sheetNumber="SHEET 03 / PROJECTS"
+                title="Case Studies & Interface Systems"
+                subtitle="Detailed technical breakdowns of deployed web applications, e-commerce storefronts, and open-source contributions."
+                annotation="CATALOG // PROD-RELEASE"
             />
 
-            {/* Filter Tabs with animated violet / cyan active pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-                <div className="inline-flex p-1.5 rounded-2xl bg-[#121520]/80 border border-violet-500/20 backdrop-blur-md shadow-lg">
-                    {CATEGORIES.map((cat) => {
-                        const count =
-                            cat.value === 'All'
-                                ? projectsData.length
-                                : projectsData.filter((p) => p.category === cat.value).length;
+            {/* Underlined Monospace Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-6 sm:gap-8 pb-3 mb-8 border-b border-hairline font-mono text-xs uppercase tracking-wider">
+                <span className="text-dim text-[11px] hidden sm:inline select-none">
+                    FILTER BY SPEC //
+                </span>
+                {FILTER_TABS.map((tab) => {
+                    const isActive = activeTab === tab.value;
+                    const count =
+                        tab.value === 'All'
+                            ? projectsData.length
+                            : projectsData.filter((p) => p.category === tab.value).length;
 
-                        const isActive = activeCategory === cat.value;
-
-                        return (
-                            <button
-                                key={cat.value}
-                                onClick={() => setActiveCategory(cat.value)}
-                                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 cursor-pointer ${isActive
-                                    ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white font-bold shadow-[0_0_20px_rgba(139,92,246,0.35)]'
-                                    : 'text-zinc-400 hover:text-white hover:bg-violet-500/10'
-                                    }`}
+                    return (
+                        <button
+                            key={tab.value}
+                            onClick={() => setActiveTab(tab.value)}
+                            type="button"
+                            className={`pb-2.5 transition-all text-xs flex items-center gap-1.5 cursor-pointer border-b-2 -mb-[13px] ${
+                                isActive
+                                    ? 'border-orange-500 text-ink font-semibold'
+                                    : 'border-transparent text-muted hover:text-ink'
+                            }`}
+                        >
+                            <span>{tab.label}</span>
+                            <span
+                                className={`text-[10px] px-1 py-0.2 rounded-sm ${
+                                    isActive
+                                        ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold'
+                                        : 'text-dim'
+                                }`}
                             >
-                                <span>{cat.label}</span>
-                                <span
-                                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${isActive
-                                        ? 'bg-[#0B0D13] text-cyan-300'
-                                        : 'bg-[#0B0D13] text-zinc-400'
-                                        }`}
-                                >
-                                    {count}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
+                                [{count}]
+                            </span>
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Projects Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-                {filteredProjects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+            {/* Alternating Project Case Study Rows */}
+            <div className="space-y-4">
+                {filteredProjects.map((project, index) => (
+                    <ProjectRow key={project.id} project={project} index={index} />
                 ))}
             </div>
 
-            {/* Bottom Callout */}
-            <div className="mt-14 p-6 rounded-2xl bg-[#121520]/40 border border-violet-500/20 text-center max-w-xl mx-auto backdrop-blur-sm">
-                <p className="text-xs sm:text-sm text-zinc-400">
-                    Need a custom frontend interface, design system, or React component suite?
-                </p>
+            {/* Technical Footer Note */}
+            <div className="mt-12 p-4 bg-canvas border border-hairline rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-muted">
+                <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 bg-orange-500 inline-block" />
+                    <span>Have custom architecture requirements or need a full source walkthrough?</span>
+                </div>
                 <a
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-cyan-400 hover:text-cyan-300 mt-2 transition-colors"
+                    className="text-ink hover:text-orange-500 font-semibold underline decoration-hairline-strong underline-offset-4"
                 >
-                    Let's discuss your project ↗
+                    Request technical demo ↗
                 </a>
             </div>
         </section>

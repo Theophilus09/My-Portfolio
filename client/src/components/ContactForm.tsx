@@ -1,6 +1,6 @@
 // client/src/components/ContactForm.tsx
 import { useState, type FormEvent } from 'react';
-import { Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 interface FormState {
     name: string;
@@ -82,8 +82,11 @@ export const ContactForm = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Name Input */}
                 <div>
-                    <label htmlFor="name" className="block text-xs font-mono text-zinc-400 mb-1.5 font-medium">
-                        Your Name <span className="text-cyan-400">*</span>
+                    <label
+                        htmlFor="name"
+                        className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                    >
+                        01. Your Name <span className="text-orange-500">*</span>
                     </label>
                     <input
                         id="name"
@@ -92,14 +95,17 @@ export const ContactForm = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Johnson"
-                        className="w-full px-4 py-3 rounded-xl bg-[#0B0D13]/80 border border-violet-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none text-white placeholder-zinc-500 text-sm transition-all shadow-inner"
+                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                     />
                 </div>
 
                 {/* Email Input */}
                 <div>
-                    <label htmlFor="email" className="block text-xs font-mono text-zinc-400 mb-1.5 font-medium">
-                        Your Email <span className="text-cyan-400">*</span>
+                    <label
+                        htmlFor="email"
+                        className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                    >
+                        02. Email Address <span className="text-orange-500">*</span>
                     </label>
                     <input
                         id="email"
@@ -108,15 +114,18 @@ export const ContactForm = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. alex@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-[#0B0D13]/80 border border-violet-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none text-white placeholder-zinc-500 text-sm transition-all shadow-inner"
+                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                     />
                 </div>
             </div>
 
             {/* Subject Input */}
             <div>
-                <label htmlFor="subject" className="block text-xs font-mono text-zinc-400 mb-1.5 font-medium">
-                    Subject <span className="text-cyan-400">*</span>
+                <label
+                    htmlFor="subject"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                >
+                    03. Subject Line <span className="text-orange-500">*</span>
                 </label>
                 <input
                     id="subject"
@@ -124,15 +133,18 @@ export const ContactForm = () => {
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Frontend Developer Role / Web App Collaboration"
-                    className="w-full px-4 py-3 rounded-xl bg-[#0B0D13]/80 border border-violet-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none text-white placeholder-zinc-500 text-sm transition-all shadow-inner"
+                    placeholder="e.g. Frontend Engineering Opportunity / Contract"
+                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                 />
             </div>
 
             {/* Message Textarea */}
             <div>
-                <label htmlFor="message" className="block text-xs font-mono text-zinc-400 mb-1.5 font-medium">
-                    Message <span className="text-cyan-400">*</span>
+                <label
+                    htmlFor="message"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                >
+                    04. Message Scope <span className="text-orange-500">*</span>
                 </label>
                 <textarea
                     id="message"
@@ -140,30 +152,37 @@ export const ContactForm = () => {
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your team, tech stack, or frontend goals..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#0B0D13]/80 border border-violet-500/20 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none text-white placeholder-zinc-500 text-sm transition-all resize-none shadow-inner"
+                    placeholder="Outline your project scope, timeline, stack, or role details..."
+                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none"
                 />
             </div>
 
-            {/* Feedback Messages */}
+            {/* Success Feedback Alert */}
             {status === 'success' && (
-                <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-start gap-3 text-cyan-300 text-sm animate-in fade-in duration-300">
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-cyan-400" />
+                <div
+                    role="alert"
+                    className="p-3.5 rounded-sm bg-canvas border border-orange-500/50 flex items-start gap-3 text-ink text-xs font-mono"
+                >
+                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
                     <div>
-                        <strong className="block font-semibold">Message delivered successfully!</strong>
-                        <span className="text-cyan-200/80 text-xs mt-0.5">
-                            Thank you for reaching out. Your transmission was received and routed to my inbox via Resend. I will respond promptly.
+                        <strong className="block text-ink font-semibold">TRANSMISSION DELIVERED //</strong>
+                        <span className="text-muted font-sans text-xs">
+                            Your message was dispatched via the Resend API pipeline. I will review your inquiry and respond within 24 hours.
                         </span>
                     </div>
                 </div>
             )}
 
+            {/* Error Feedback Alert */}
             {status === 'error' && (
-                <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-red-400 text-sm animate-in fade-in duration-300">
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                <div
+                    role="alert"
+                    className="p-3.5 rounded-sm bg-canvas border border-red-500/60 flex items-start gap-3 text-ink text-xs font-mono"
+                >
+                    <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                     <div>
-                        <strong className="block font-semibold">Submission failed</strong>
-                        <span className="text-red-300/80 text-xs mt-0.5">{errorMessage}</span>
+                        <strong className="block text-red-600 dark:text-red-400 font-semibold">TRANSMISSION FAILED //</strong>
+                        <span className="text-muted font-sans text-xs">{errorMessage}</span>
                     </div>
                 </div>
             )}
@@ -172,18 +191,17 @@ export const ContactForm = () => {
             <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 disabled:opacity-50 text-white font-bold text-sm transition-all shadow-[0_0_25px_rgba(139,92,246,0.35)] hover:shadow-[0_0_35px_rgba(34,211,238,0.4)] active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:cursor-not-allowed shadow-sm"
             >
                 {status === 'loading' ? (
                     <>
-                        <Loader2 className="w-4 h-4 animate-spin text-white" />
-                        <span>Dispatching message to server...</span>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>DISPATCHING VIA API...</span>
                     </>
                 ) : (
                     <>
-                        <Sparkles className="w-4 h-4 text-cyan-200" />
-                        <span>Send Message</span>
-                        <Send className="w-4 h-4" />
+                        <span>TRANSMIT MESSAGE</span>
+                        <Send className="w-3.5 h-3.5" />
                     </>
                 )}
             </button>

@@ -1,7 +1,10 @@
 // client/src/sections/Contact.tsx
+import { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { ContactForm } from '../components/ContactForm';
-import { Mail, MapPin, Clock, MessageSquareText } from 'lucide-react';
+import { SpecRow } from '../components/SpecRow';
+import { CornerMarks } from '../components/CornerMarks';
+import { Copy, Check, ArrowUpRight } from 'lucide-react';
 import {
     GithubIcon,
     LinkedinIcon,
@@ -13,152 +16,133 @@ import {
 import { socials } from '../data';
 
 export const Contact = () => {
-    return (
-        <section id="contact" className="py-20 md:py-28 border-t border-violet-500/15 relative">
-            {/* Ambient background glow */}
-            <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+    const [copied, setCopied] = useState(false);
+    const email = 'ajibadetheophilus217@gmail.com';
 
+    const handleCopyEmail = () => {
+        navigator.clipboard.writeText(email);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+    };
+
+    const contactSocials = [
+        { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09' },
+        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade' },
+        { name: 'X / Twitter', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44' },
+        { name: 'WhatsApp', url: socials.whatsapp, icon: WhatsappIcon, handle: '+2348120271910' },
+        { name: 'Telegram', url: socials.telegram, icon: TelegramIcon, handle: '+2348120271910' },
+        { name: 'Instagram', url: socials.instagram, icon: InstagramIcon, handle: '@ajibade_theophilus' },
+    ];
+
+    return (
+        <section id="contact" className="py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                badge="Get In Touch"
-                title="Let's Build Exceptional Web Experiences"
-                subtitle="Whether you have an open frontend engineering role, a design system in need of realization, or want to collaborate—my inbox is open."
+                sheetNumber="SHEET 06 / CONTACT"
+                title="Direct Inquiries & Collaboration"
+                subtitle="Whether you are hiring for an engineering role, building a design system, or discussing a contract—my inbox is open."
+                annotation="COMMUNICATION // PROTOCOL-TCP"
             />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Contact Information & Channels (Col 5) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                {/* Column 1: Big Copyable Email, Spec Rows & Channels (Col 5) */}
                 <div className="lg:col-span-5 space-y-6">
-                    <div className="p-6 sm:p-8 rounded-2xl bg-[#121520]/70 backdrop-blur-md border border-violet-500/20 space-y-6 relative overflow-hidden shadow-lg">
-                        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
-
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-white tracking-tight">
-                                Contact Information
-                            </h3>
-                            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30">
-                                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                                Available
-                            </span>
-                        </div>
-
-                        <div className="space-y-4">
-                            {/* Email */}
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#0B0D13]/70 border border-violet-500/15 hover:border-cyan-400/30 transition-colors">
-                                <div className="p-2 rounded-lg bg-violet-500/10 text-cyan-300 shrink-0 mt-0.5">
-                                    <Mail className="w-4 h-4" />
-                                </div>
-                                <div className="overflow-hidden">
-                                    <p className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Direct Email</p>
-                                    <a
-                                        href="mailto:ajibadetheophilus217@gmail.com"
-                                        className="text-sm font-medium text-zinc-200 hover:text-cyan-300 transition-colors block truncate"
-                                    >
-                                        ajibadetheophilus217@gmail.com
-                                    </a>
-                                </div>
+                    <CornerMarks>
+                        <div className="border border-hairline-strong rounded-sm bg-canvas p-6 sm:p-7 shadow-elevation dark:shadow-elevation-dark space-y-5">
+                            {/* Header Rule */}
+                            <div className="flex items-center justify-between pb-2 border-b border-hairline font-mono text-[10px] text-dim uppercase">
+                                <span className="flex items-center gap-1.5 text-ink font-semibold">
+                                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" />
+                                    PRIMARY DISPATCH CHANNEL
+                                </span>
+                                <span>STATUS: ACTIVE</span>
                             </div>
 
-                            {/* Location */}
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#0B0D13]/70 border border-violet-500/15">
-                                <div className="p-2 rounded-lg bg-violet-500/10 text-cyan-300 shrink-0 mt-0.5">
-                                    <MapPin className="w-4 h-4" />
-                                </div>
-                                <div>
-                                    <p className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Location</p>
-                                    <p className="text-sm font-medium text-zinc-200">Lagos, Nigeria (UTC+1)</p>
-                                </div>
+                            {/* Big Copyable Email Box */}
+                            <div>
+                                <span className="font-mono text-[10px] uppercase text-dim tracking-widest block mb-1">
+                                    DIRECT EMAIL ADDRESS //
+                                </span>
+                                <button
+                                    onClick={handleCopyEmail}
+                                    type="button"
+                                    className="w-full text-left p-3.5 bg-paper border border-hairline hover:border-hairline-strong rounded-sm transition-all group flex items-center justify-between gap-2 cursor-pointer"
+                                    title="Click to copy email address"
+                                >
+                                    <span className="font-mono text-xs sm:text-sm font-semibold text-ink group-hover:text-orange-500 transition-colors truncate">
+                                        {email}
+                                    </span>
+                                    <span className="p-1.5 rounded-sm bg-canvas border border-hairline text-muted group-hover:text-ink shrink-0 transition-colors">
+                                        {copied ? (
+                                            <Check className="w-3.5 h-3.5 text-orange-500" />
+                                        ) : (
+                                            <Copy className="w-3.5 h-3.5" />
+                                        )}
+                                    </span>
+                                </button>
+                                {copied && (
+                                    <p className="font-mono text-[10px] text-orange-600 dark:text-orange-400 mt-1.5 flex items-center gap-1 font-semibold animate-in fade-in duration-150">
+                                        <span>✓</span> COPIED TO CLIPBOARD // READY TO PASTE
+                                    </p>
+                                )}
                             </div>
 
-                            {/* Work Preference */}
-                            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#0B0D13]/70 border border-violet-500/15">
-                                <div className="p-2 rounded-lg bg-violet-500/10 text-cyan-300 shrink-0 mt-0.5">
-                                    <Clock className="w-4 h-4" />
-                                </div>
-                                <div>
-                                    <p className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Availability</p>
-                                    <p className="text-sm font-medium text-zinc-200">Frontend Roles • Remote Worldwide</p>
-                                </div>
+                            {/* Small Spec-Sheet Rows */}
+                            <div className="pt-2">
+                                <SpecRow label="LOCATION" value="Lagos, Nigeria (UTC+1)" />
+                                <SpecRow label="AVAILABILITY" value="Immediate / Full-Time & Remote" />
+                                <SpecRow label="TIMEZONE FLEX" value="US / EU / Global Overlap" />
+                                <SpecRow label="RESPONSE TIME" value="Within 24 Hours" />
                             </div>
-                        </div>
 
-                        {/* Direct Channels */}
-                        <div className="pt-4 border-t border-violet-500/15 flex flex-wrap items-center justify-between gap-3">
-                            <span className="text-xs font-mono text-zinc-500">Connect Online:</span>
-                            <div className="flex items-center gap-1.5">
-                                <a
-                                    href={socials.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub Profile"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)]"
-                                    title="GitHub"
-                                >
-                                    <GithubIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href={socials.linkedin}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="LinkedIn Profile"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)]"
-                                    title="LinkedIn"
-                                >
-                                    <LinkedinIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href={socials.whatsapp}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="WhatsApp"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
-                                    title="WhatsApp"
-                                >
-                                    <WhatsappIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href={socials.telegram}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Telegram"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(34,211,238,0.3)]"
-                                    title="Telegram"
-                                >
-                                    <TelegramIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href={socials.twitter}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="X / Twitter"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)]"
-                                    title="X / Twitter"
-                                >
-                                    <XIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href={socials.instagram}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="Instagram"
-                                    className="p-2 rounded-xl bg-[#0B0D13] hover:bg-violet-950/40 border border-violet-500/20 text-zinc-400 hover:text-cyan-300 hover:border-cyan-400/50 transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)]"
-                                    title="Instagram"
-                                >
-                                    <InstagramIcon className="w-4 h-4" />
-                                </a>
+                            {/* Channels Section */}
+                            <div className="pt-4 border-t border-hairline space-y-2">
+                                <span className="font-mono text-[10px] uppercase text-dim tracking-widest block">
+                                    DIRECT MESSAGING & REPOSITORIES //
+                                </span>
+                                <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+                                    {contactSocials.map((item) => {
+                                        const IconComponent = item.icon;
+                                        return (
+                                            <a
+                                                key={item.name}
+                                                href={item.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center justify-between p-2 bg-paper border border-hairline hover:border-hairline-strong rounded-sm text-muted hover:text-ink transition-colors group"
+                                            >
+                                                <span className="flex items-center gap-1.5 text-[11px] truncate">
+                                                    <IconComponent className="w-3 h-3 text-orange-500 shrink-0" />
+                                                    <span className="truncate">{item.name}</span>
+                                                </span>
+                                                <ArrowUpRight className="w-2.5 h-2.5 text-dim group-hover:text-ink shrink-0" />
+                                            </a>
+                                        );
+                                    })}
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </CornerMarks>
                 </div>
 
-                {/* Interactive Contact Form Box (Col 7) */}
-                <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#121520]/70 backdrop-blur-md border border-violet-500/20 relative overflow-hidden shadow-lg">
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
+                {/* Column 2: Restyled Contact Form (Col 7) */}
+                <div className="lg:col-span-7">
+                    <CornerMarks>
+                        <div className="border border-hairline-strong rounded-sm bg-canvas p-6 sm:p-8 shadow-elevation dark:shadow-elevation-dark space-y-4">
+                            {/* Form Header */}
+                            <div className="flex items-center justify-between pb-3 mb-2 border-b border-hairline font-mono text-[10px] text-dim uppercase">
+                                <span className="font-semibold text-ink">
+                                    DISPATCH FORM // RESEND ENDPOINT
+                                </span>
+                                <span>SSL ENCRYPTED</span>
+                            </div>
 
-                    <div className="flex items-center gap-2 mb-6 text-zinc-400 text-xs font-mono">
-                        <MessageSquareText className="w-4 h-4 text-cyan-400" />
-                        <span>Connected to Express/Resend Microservice</span>
-                    </div>
+                            <p className="font-sans text-xs text-muted">
+                                Fill in the engineering specification below. All transmissions route directly to my inbox via an Express/Resend microservice.
+                            </p>
 
-                    <ContactForm />
+                            <ContactForm />
+                        </div>
+                    </CornerMarks>
                 </div>
             </div>
         </section>

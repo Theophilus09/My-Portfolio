@@ -8,36 +8,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#0B0D13",
-        brand: {
-          dark: "#0B0D13",
-          surface: "#121520",
-          border: "#1E2333",
-          violet: "#8b5cf6",
-          cyan: "#22d3ee",
-          indigo: "#6366f1",
+        paper: "var(--bg-paper)",
+        canvas: "var(--bg-canvas)",
+        "canvas-subtle": "var(--bg-canvas-subtle)",
+        ink: "var(--text-ink)",
+        muted: "var(--text-muted)",
+        dim: "var(--text-dim)",
+        hairline: "var(--border-hairline)",
+        "hairline-strong": "var(--border-hairline-strong)",
+        orange: {
+          50: "#FFF5F0",
+          100: "#FFE8DC",
+          200: "#FFCBB5",
+          300: "#FFA888",
+          400: "#FF7D4F",
+          500: "#FF5A1F", // Safety orange accent
+          600: "#E64409",
+          700: "#B83303",
+          800: "#8F2906",
+          900: "#752409",
         },
       },
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-        mono: ["JetBrains Mono", "Fira Code", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ['"Space Grotesk"', '-apple-system', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      borderRadius: {
+        DEFAULT: "4px",
+        sm: "2px",
+        md: "6px",
+        lg: "8px",
       },
       boxShadow: {
-        'glow-violet': '0 0 35px -5px rgba(139, 92, 246, 0.25)',
-        'glow-cyan': '0 0 35px -5px rgba(34, 211, 238, 0.25)',
-        'glow-combined': '0 0 40px -10px rgba(139, 92, 246, 0.3), 0 0 25px -5px rgba(34, 211, 238, 0.2)',
+        hairline: "0 0 0 1px var(--border-hairline)",
+        "hairline-strong": "0 0 0 1px var(--border-hairline-strong)",
+        elevation: "0 2px 8px -2px rgba(20, 17, 15, 0.08)",
+        "elevation-dark": "0 2px 8px -2px rgba(0, 0, 0, 0.5)",
       },
-      animation: {
-        'spin-slow': 'spin 20s linear infinite',
-        'spin-reverse-slow': 'spin 25s linear infinite reverse',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 4s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
-        },
+      letterSpacing: {
+        widest: "0.2em",
+        blueprint: "0.15em",
       },
     },
   },

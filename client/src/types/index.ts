@@ -1,24 +1,28 @@
 // client/src/types/index.ts
 
-export type ProjectCategory = 'All' | 'React' | 'Web Apps' | 'Frontend' | 'Open Source';
+export type ProjectCategory = 'All' | 'React' | 'Frontend' | 'Open Source';
 
 export interface Project {
     id: string;
+    number: string; // e.g. "01", "02"
     title: string;
     description: string;
-    problemSolved?: string;
+    whatIBuilt: string[];
     category: ProjectCategory;
     tags: string[];
     liveUrl?: string;
     githubUrl?: string;
+    image?: string;
+    expectedScreenshotPath: string;
     featured?: boolean;
 }
 
 export interface SkillCategory {
     title: string;
+    description?: string;
     skills: {
         name: string;
-        level?: 'Advanced' | 'Proficient' | 'Working Knowledge';
+        detail?: string;
     }[];
 }
 
@@ -38,6 +42,7 @@ export interface Education {
     qualification: string;
     course: string;
     period: string;
+    location?: string;
     honors?: string;
     capstone?: string;
 }

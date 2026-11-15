@@ -1,85 +1,91 @@
 // client/src/sections/Experience.tsx
 import { SectionHeading } from '../components/SectionHeading';
 import { experienceData } from '../data/experience';
-import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { MapPin, Calendar, Check } from 'lucide-react';
+import { CornerMarks } from '../components/CornerMarks';
 
 export const Experience = () => {
     return (
-        <section id="experience" className="py-20 md:py-28 border-t border-violet-500/15">
+        <section id="experience" className="py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                badge="Career Journey"
-                title="Professional Experience"
-                subtitle="Practical engineering roles and internships where I delivered responsive web interfaces, UI components, and collaborative frontend features."
+                sheetNumber="SHEET 04 / EXPERIENCE"
+                title="Engineering Experience & History"
+                subtitle="Practical software engineering roles and internships applying component architecture, responsive design, and version-controlled collaboration."
+                annotation="CHRONOLOGY // 2023–2026"
             />
 
-            {/* Vertical Timeline Container */}
-            <div className="relative max-w-4xl mx-auto pl-6 sm:pl-8 before:absolute before:left-2.5 sm:before:left-3 before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-cyan-400 before:via-violet-600 before:to-[#0B0D13] space-y-10">
-                {experienceData.map((item) => (
+            {/* Vertical Timeline with Thin Orange Line */}
+            <div className="relative max-w-4xl mx-auto pl-6 sm:pl-10 before:absolute before:left-2.5 sm:before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-orange-500 space-y-12">
+                {experienceData.map((item, index) => (
                     <div key={item.id} className="relative group">
-                        {/* Glowing Timeline Node (Cyan / Violet) */}
-                        <div className="absolute -left-6 sm:-left-8 top-6 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20 shadow-[0_0_15px_rgba(34,211,238,0.7)] group-hover:scale-125 transition-transform" />
+                        {/* Timeline Node - Engineering Tick Mark */}
+                        <div className="absolute -left-6 sm:-left-10 top-5 flex items-center justify-center">
+                            <span className="w-2.5 h-2.5 bg-paper border-2 border-orange-500 rounded-none inline-block shadow-sm group-hover:scale-125 transition-transform" />
+                        </div>
 
-                        {/* Experience Card */}
-                        <div className="p-6 sm:p-8 rounded-2xl bg-[#121520]/70 backdrop-blur-md border border-violet-500/20 hover:border-cyan-400/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group-hover:shadow-[0_0_35px_rgba(139,92,246,0.15)] shadow-lg">
-                            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
-
-                            {/* Header Info */}
-                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
-                                <div>
-                                    <div className="flex items-center gap-2.5 mb-1">
-                                        <div className="p-2 rounded-xl bg-violet-500/10 text-cyan-300 border border-violet-500/20">
-                                            <Briefcase className="w-4 h-4" />
+                        {/* Experience Entry Box */}
+                        <CornerMarks>
+                            <div className="p-6 sm:p-8 rounded-sm bg-canvas border border-hairline-strong shadow-elevation dark:shadow-elevation-dark space-y-5">
+                                {/* Header: Role, Company, Period, Location */}
+                                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-hairline">
+                                    <div>
+                                        <div className="flex items-center gap-2 font-mono text-[10px] text-dim uppercase tracking-wider mb-1">
+                                            <span>ENTRY // 0{index + 1}</span>
+                                            <span>•</span>
+                                            <span className="text-orange-500 font-semibold">{item.employmentType}</span>
                                         </div>
-                                        <h3 className="text-xl font-bold text-white tracking-tight">
+                                        <h3 className="text-xl sm:text-2xl font-display font-bold text-ink tracking-tight">
                                             {item.role}
                                         </h3>
+                                        <p className="text-muted font-sans text-sm font-medium mt-0.5">
+                                            {item.company}
+                                        </p>
                                     </div>
-                                    <p className="text-sm font-medium text-cyan-400">
-                                        {item.company}
-                                        <span className="text-zinc-600 mx-2">•</span>
-                                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#0B0D13] border border-violet-500/20 text-zinc-400">
-                                            {item.employmentType}
+
+                                    {/* Dates & Location */}
+                                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted pt-1 sm:pt-0">
+                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-paper border border-hairline rounded-sm">
+                                            <Calendar className="w-3 h-3 text-orange-500" />
+                                            {item.period}
                                         </span>
-                                    </p>
-                                </div>
-
-                                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0D13] border border-violet-500/20">
-                                        <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                                        {item.period}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B0D13] border border-violet-500/20">
-                                        <MapPin className="w-3.5 h-3.5 text-violet-400" />
-                                        {item.location}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* Impact Highlights */}
-                            <div className="space-y-3 mb-6">
-                                {item.highlights.map((point, index) => (
-                                    <div key={index} className="flex items-start gap-2.5 text-zinc-300 text-sm leading-relaxed">
-                                        <CheckCircle2 className="w-4 h-4 text-cyan-400/90 shrink-0 mt-0.5" />
-                                        <span>{point}</span>
+                                        <span className="inline-flex items-center gap-1.5 text-dim text-[11px]">
+                                            <MapPin className="w-3 h-3" />
+                                            {item.location}
+                                        </span>
                                     </div>
-                                ))}
-                            </div>
+                                </div>
 
-                            {/* Tech Stack Pills */}
-                            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-violet-500/15">
-                                <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider mr-1">
-                                    Stack:
-                                </span>
-                                {item.technologies.map((tech) => (
-                                    <span
-                                        key={tech}
-                                        className="px-2.5 py-1 text-xs font-mono rounded-lg bg-[#0B0D13] border border-violet-500/20 text-zinc-300"
-                                    >
-                                        {tech}
+                                {/* Impact Bullet Points */}
+                                <div className="space-y-2 font-sans text-sm text-muted">
+                                    <p className="font-mono text-[10px] uppercase tracking-wider text-dim">
+                                        SCOPE & KEY IMPACT //
+                                    </p>
+                                    <ul className="space-y-2 pl-1">
+                                        {item.highlights.map((point, ptIdx) => (
+                                            <li key={ptIdx} className="flex items-start gap-2.5">
+                                                <Check className="w-3.5 h-3.5 text-orange-500 shrink-0 mt-1" />
+                                                <span className="leading-relaxed">{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* Stack Tags */}
+                                <div className="pt-4 border-t border-hairline flex flex-wrap items-center gap-1.5">
+                                    <span className="text-[10px] font-mono text-dim uppercase mr-2">
+                                        TOOLCHAIN //
                                     </span>
-                                ))}
+                                    {item.technologies.map((tech) => (
+                                        <span
+                                            key={tech}
+                                            className="px-2 py-0.5 text-[11px] font-mono rounded-sm bg-paper border border-hairline text-muted"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        </CornerMarks>
                     </div>
                 ))}
             </div>

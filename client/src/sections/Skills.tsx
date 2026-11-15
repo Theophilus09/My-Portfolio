@@ -1,77 +1,83 @@
 // client/src/sections/Skills.tsx
 import { SectionHeading } from '../components/SectionHeading';
 import { skillsData } from '../data/skills';
-import { Terminal, Layout, CheckCircle2, Palette } from 'lucide-react';
-
-const categoryIcons: Record<string, React.ElementType> = {
-    'Frontend Architecture': Layout,
-    'Interactive UI & Design Systems': Palette,
-    'Tooling & Deployment': Terminal,
-};
+import { CornerMarks } from '../components/CornerMarks';
 
 export const Skills = () => {
     return (
-        <section id="skills" className="py-20 md:py-28 border-t border-violet-500/15">
+        <section id="skills" className="py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                badge="Frontend Toolkit"
-                title="Specialized UI Capabilities"
-                subtitle="A focused view of the frameworks, styling systems, and frontend build tools I leverage daily."
+                sheetNumber="SHEET 02 / STACK"
+                title="Technical Specifications & Tooling"
+                subtitle="A transparent breakdown of the languages, libraries, layout engines, and delivery systems in my daily production workflow."
+                annotation="SCHEDULE // SYS-SPEC-2026"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {skillsData.map((category) => {
-                    const IconComponent = categoryIcons[category.title] || Layout;
+            {/* Compact Table-Style Grouped Specification Layout */}
+            <CornerMarks>
+                <div className="border border-hairline-strong rounded-sm bg-canvas shadow-elevation dark:shadow-elevation-dark overflow-hidden">
+                    {/* Master Table Header */}
+                    <div className="grid grid-cols-12 px-4 py-3 bg-canvas-subtle border-b border-hairline-strong font-mono text-[10px] text-muted uppercase tracking-wider select-none">
+                        <span className="col-span-4 sm:col-span-3 font-semibold text-ink">SPECIFICATION / TECH</span>
+                        <span className="col-span-8 sm:col-span-7">APPLICATION SCOPE & ARCHITECTURE</span>
+                        <span className="col-span-2 hidden sm:inline text-right text-dim">DISCIPLINE</span>
+                    </div>
 
-                    return (
-                        <div
-                            key={category.title}
-                            className="p-6 sm:p-7 rounded-2xl bg-[#121520]/70 backdrop-blur-md border border-violet-500/20 hover:border-cyan-400/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group shadow-lg hover:shadow-[0_0_35px_rgba(139,92,246,0.15)]"
-                        >
-                            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
-
-                            <div>
-                                <div className="flex items-center gap-3.5 mb-6">
-                                    <div className="p-2.5 rounded-xl bg-violet-500/10 text-cyan-300 border border-violet-500/20 shadow-sm group-hover:scale-110 transition-transform">
-                                        <IconComponent className="w-5 h-5" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-lg font-bold text-white tracking-tight">
-                                            {category.title}
-                                        </h3>
-                                        <span className="text-[11px] font-mono text-zinc-400">
-                                            Production Ready
+                    {/* Group Sections */}
+                    <div className="divide-y divide-hairline">
+                        {skillsData.map((group, groupIdx) => (
+                            <div key={group.title} className="p-0">
+                                {/* Group Category Header Band */}
+                                <div className="flex items-center justify-between px-4 py-2 bg-paper/60 border-b border-hairline font-mono text-[11px] text-ink uppercase tracking-wider font-semibold">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-orange-500 font-bold">
+                                            0{groupIdx + 1}.
                                         </span>
+                                        <span>{group.title}</span>
                                     </div>
+                                    <span className="text-[10px] text-dim font-normal hidden sm:inline">
+                                        {group.description}
+                                    </span>
                                 </div>
 
-                                <ul className="space-y-3">
-                                    {category.skills.map((skill) => (
-                                        <li
+                                {/* Table Rows for this Group */}
+                                <div className="divide-y divide-hairline/60 bg-paper">
+                                    {group.skills.map((skill) => (
+                                        <div
                                             key={skill.name}
-                                            className="flex items-center justify-between py-2 px-3 rounded-xl bg-[#0B0D13]/70 border border-violet-500/10 hover:border-cyan-400/30 transition-all group/item"
+                                            className="grid grid-cols-12 px-4 py-3 items-baseline hover:bg-canvas/50 transition-colors text-xs"
                                         >
-                                            <div className="flex items-center gap-2.5">
-                                                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
-                                                <span className="text-zinc-300 text-sm font-medium group-hover/item:text-white transition-colors">
-                                                    {skill.name}
-                                                </span>
+                                            {/* Tech Name */}
+                                            <div className="col-span-12 sm:col-span-3 font-mono font-semibold text-ink mb-1 sm:mb-0">
+                                                {skill.name}
                                             </div>
-                                            <span className="text-[10px] font-mono text-violet-400 uppercase tracking-wider">
-                                                Active
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
 
-                            <div className="mt-8 pt-4 border-t border-violet-500/15 flex items-center justify-between text-xs font-mono text-zinc-500">
-                                <span>{category.skills.length} Capabilities</span>
-                                <span className="text-cyan-400 font-medium">100% Tested</span>
+                                            {/* Scope & Details */}
+                                            <div className="col-span-10 sm:col-span-7 text-muted font-sans leading-relaxed">
+                                                {skill.detail}
+                                            </div>
+
+                                            {/* Discipline Tag */}
+                                            <div className="col-span-2 hidden sm:flex justify-end font-mono text-[10px] text-dim uppercase">
+                                                <span>SPEC // OK</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
+                        ))}
+                    </div>
+
+                    {/* Bottom Calibration Strip */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 py-2.5 bg-canvas-subtle border-t border-hairline-strong font-mono text-[10px] text-dim gap-2 select-none">
+                        <span>TABLE // STACK-01 // PRODUCTION ARSENAL</span>
+                        <div className="flex items-center gap-4">
+                            <span>TOTAL ENTRIES: 15</span>
+                            <span className="text-orange-500 font-semibold">MODERN ECOSYSTEM</span>
                         </div>
-                    );
-                })}
-            </div>
+                    </div>
+                </div>
+            </CornerMarks>
         </section>
     );
 };

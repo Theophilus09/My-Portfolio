@@ -7,5 +7,7 @@ export const educationData: Education[] = [
         qualification: 'Bachelor of Technology (B.Tech.)',
         course: 'Mechanical Engineering',
         period: 'Graduated December 2024',
+        location: 'Ogbomoso, Nigeria',
+        capstone: 'Development of a Hybrid Power System; Integrating Solar and Wind Energy with dynamic circuit analysis and computational load modeling.',
     },
 ];
