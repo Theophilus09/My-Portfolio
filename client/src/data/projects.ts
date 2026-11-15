@@ -16,8 +16,8 @@ export const projectsData: Project[] = [
         tags: ['React', 'TypeScript', 'Tailwind CSS', 'State Management'],
         liveUrl: 'https://shopping-frontend-ochre.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
-        image: '/images/projects/ModernStore.png',
-        expectedScreenshotPath: '/images/projects/ModernStore.png',
+        image: '/images/projects/modernstore.webp',
+        expectedScreenshotPath: '/images/projects/modernstore.webp',
         featured: true,
     },
     {
@@ -34,8 +34,8 @@ export const projectsData: Project[] = [
         tags: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'DOM Manipulation'],
         liveUrl: 'https://shopping-web-sepia.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
-        image: '/images/projects/InteractiveDashboard.png',
-        expectedScreenshotPath: '/images/projects/InteractiveDashboard.png',
+        image: '/images/projects/interactive-dashboard.webp',
+        expectedScreenshotPath: '/images/projects/interactive-dashboard.webp',
         featured: true,
     },
     {
@@ -52,7 +52,7 @@ export const projectsData: Project[] = [
         tags: ['React', 'TypeScript', 'REST APIs', 'Tailwind CSS'],
         liveUrl: '',
         githubUrl: 'https://github.com/Theophilus09',
-        expectedScreenshotPath: '/images/projects/productivity.png',
+        expectedScreenshotPath: '/images/projects/productivity.webp',
         featured: true,
     },
     {
@@ -69,7 +69,7 @@ export const projectsData: Project[] = [
         tags: ['HTML5', 'CSS3', 'Responsive Design', 'Vercel'],
         liveUrl: 'https://dry-c.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
-        expectedScreenshotPath: '/images/projects/dry-c.png',
+        expectedScreenshotPath: '/images/projects/dry-c.webp',
         featured: false,
     },
     {
@@ -86,7 +86,7 @@ export const projectsData: Project[] = [
         tags: ['React', 'TypeScript', 'Open Source', 'Git Flow'],
         liveUrl: '',
         githubUrl: 'https://github.com/Theophilus09',
-        expectedScreenshotPath: '/images/projects/zedu-chat.png',
+        expectedScreenshotPath: '/images/projects/zedu-chat.webp',
         featured: false,
     },
 ];

@@ -1,5 +1,5 @@
 // client/src/components/BrowserFrame.tsx
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { ExternalLink, Compass } from 'lucide-react';
 
 interface BrowserFrameProps {
@@ -17,9 +17,35 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     url,
     className = '',
 }) => {
-    // Check for explicit imageSrc or try the expected screenshot path
-    const candidateSrc = imageSrc || expectedPath;
-    const [imgFailed, setImgFailed] = useState(!candidateSrc);
+    // Generate case-insensitive and format-flexible candidate paths
+    const candidates = useMemo(() => {
+        const list: string[] = [];
+        const add = (p?: string) => {
+            if (p && !list.includes(p)) list.push(p);
+        };
+
+        if (imageSrc && imageSrc.trim() !== '') {
+            add(imageSrc);
+            add(imageSrc.toLowerCase());
+            add(imageSrc.replace(/\.webp$/i, '.png'));
+            add(imageSrc.replace(/\.png$/i, '.webp'));
+        }
+
+        return list;
+    }, [imageSrc]);
+
+    const [candidateIndex, setCandidateIndex] = useState(0);
+    const [allFailed, setAllFailed] = useState(candidates.length === 0);
+
+    const activeSrc = candidates[candidateIndex];
+
+    const handleImgError = () => {
+        if (candidateIndex + 1 < candidates.length) {
+            setCandidateIndex((prev) => prev + 1);
+        } else {
+            setAllFailed(true);
+        }
+    };
 
     // Format display URL for the address bar
     const displayUrl = url
@@ -47,20 +73,31 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
 
                 {/* Dimension / Viewport Spec */}
                 <span className="text-dim text-[9px] hidden sm:inline uppercase">
-                    1440 × 900 // 100%
+                    1440 × 900 // 16:10
                 </span>
             </div>
 
-            {/* Frame Viewport Area (16:10 aspect ratio, object-cover) */}
-            <div className="relative aspect-[16/10] bg-paper overflow-hidden flex items-center justify-center">
-                {!imgFailed && candidateSrc ? (
+            {/* Frame Viewport Area (16:10 aspect ratio) */}
+            <div
+                className="relative aspect-[16/10] bg-paper overflow-hidden flex items-center justify-center"
+                style={{ aspectRatio: '16/10' }}
+            >
+                {!allFailed && activeSrc ? (
                     <img
-                        src={candidateSrc}
-                        alt={`${projectTitle} user interface screenshot - responsive layout and interactive design`}
+                        key={activeSrc}
+                        src={activeSrc}
+                        alt={`${projectTitle} responsive web interface screenshot showcase`}
+                        width={1440}
+                        height={900}
                         loading="lazy"
                         decoding="async"
-                        onError={() => setImgFailed(true)}
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        onError={handleImgError}
+                        className="w-full h-full object-cover object-[top_center] aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.02]"
+                        style={{
+                            objectFit: 'cover',
+                            objectPosition: 'top center',
+                            aspectRatio: '16/10',
+                        }}
                     />
                 ) : (
                     /* Technical Blueprint Schematic Placeholder */
