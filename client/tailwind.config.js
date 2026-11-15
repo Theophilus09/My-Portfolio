@@ -6,6 +6,14 @@ export default {
   ],
   darkMode: "class",
   theme: {
+    screens: {
+      sm: "640px",
+      md: "768px",
+      lg: "1024px",
+      nav: "1100px", // Breakpoint for collapsing desktop navigation
+      xl: "1280px",
+      "2xl": "1536px",
+    },
     extend: {
       colors: {
         paper: "var(--bg-paper)",

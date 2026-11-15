@@ -30,3 +30,4 @@ export const SpecRow: React.FC<SpecRowProps> = ({
         </div>
     );
 };
+

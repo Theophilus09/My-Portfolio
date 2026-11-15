@@ -28,7 +28,7 @@ export const Hero = () => {
     return (
         <section
             id="home"
-            className="relative pt-24 pb-16 md:pt-32 md:pb-24 border-b border-hairline"
+            className="scroll-mt-20 relative pt-24 pb-16 md:pt-32 md:pb-24 border-b border-hairline"
         >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 {/* Left Column: Voice, Discipline & Action Controls (Col 7) */}

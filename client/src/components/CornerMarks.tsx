@@ -42,3 +42,4 @@ export const CornerMarks: React.FC<CornerMarksProps> = ({ className = '', childr
         </div>
     );
 };
+

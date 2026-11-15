@@ -16,7 +16,8 @@ export const projectsData: Project[] = [
         tags: ['React', 'TypeScript', 'Tailwind CSS', 'State Management'],
         liveUrl: 'https://shopping-frontend-ochre.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
-        expectedScreenshotPath: '/images/projects/modernstore.png',
+        image: '/images/projects/ModernStore.png',
+        expectedScreenshotPath: '/images/projects/ModernStore.png',
         featured: true,
     },
     {
@@ -33,7 +34,8 @@ export const projectsData: Project[] = [
         tags: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'DOM Manipulation'],
         liveUrl: 'https://shopping-web-sepia.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
-        expectedScreenshotPath: '/images/projects/dashboard.png',
+        image: '/images/projects/InteractiveDashboard.png',
+        expectedScreenshotPath: '/images/projects/InteractiveDashboard.png',
         featured: true,
     },
     {

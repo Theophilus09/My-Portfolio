@@ -35,7 +35,7 @@ export const Contact = () => {
     ];
 
     return (
-        <section id="contact" className="py-20 md:py-24 border-b border-hairline relative">
+        <section id="contact" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 06 / CONTACT"
                 title="Direct Inquiries & Collaboration"

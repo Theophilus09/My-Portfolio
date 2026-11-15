@@ -5,7 +5,7 @@ import { CornerMarks } from '../components/CornerMarks';
 
 export const Skills = () => {
     return (
-        <section id="skills" className="py-20 md:py-24 border-b border-hairline relative">
+        <section id="skills" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 02 / STACK"
                 title="Technical Specifications & Tooling"

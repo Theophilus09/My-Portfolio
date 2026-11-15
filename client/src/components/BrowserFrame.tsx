@@ -17,7 +17,9 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     url,
     className = '',
 }) => {
-    const [imgFailed, setImgFailed] = useState(!imageSrc);
+    // Check for explicit imageSrc or try the expected screenshot path
+    const candidateSrc = imageSrc || expectedPath;
+    const [imgFailed, setImgFailed] = useState(!candidateSrc);
 
     // Format display URL for the address bar
     const displayUrl = url
@@ -49,12 +51,12 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
                 </span>
             </div>
 
-            {/* Frame Viewport Area */}
+            {/* Frame Viewport Area (16:10 aspect ratio, object-cover) */}
             <div className="relative aspect-[16/10] bg-paper overflow-hidden flex items-center justify-center">
-                {!imgFailed && imageSrc ? (
+                {!imgFailed && candidateSrc ? (
                     <img
-                        src={imageSrc}
-                        alt={`${projectTitle} user interface screenshot`}
+                        src={candidateSrc}
+                        alt={`${projectTitle} user interface screenshot - responsive layout and interactive design`}
                         loading="lazy"
                         decoding="async"
                         onError={() => setImgFailed(true)}

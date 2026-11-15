@@ -27,7 +27,7 @@ export const About = () => {
     ];
 
     return (
-        <section id="about" className="py-20 md:py-24 border-b border-hairline relative">
+        <section id="about" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 01 / ABOUT"
                 title="Engineering discipline applied to web interfaces."

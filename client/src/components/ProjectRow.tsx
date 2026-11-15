@@ -133,3 +133,4 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
         </div>
     );
 };
+

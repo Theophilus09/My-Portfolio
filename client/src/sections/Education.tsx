@@ -7,7 +7,7 @@ export const Education = () => {
     const edu = educationData[0];
 
     return (
-        <section id="education" className="py-20 md:py-24 border-b border-hairline relative">
+        <section id="education" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 05 / EDUCATION"
                 title="Academic Qualifications & Discipline"
