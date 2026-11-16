@@ -69,6 +69,7 @@ export const projectsData: Project[] = [
         tags: ['HTML5', 'CSS3', 'Responsive Design', 'Vercel'],
         liveUrl: 'https://dry-c.vercel.app/',
         githubUrl: 'https://github.com/Theophilus09',
+        image: '/images/projects/dry-c.webp',
         expectedScreenshotPath: '/images/projects/dry-c.webp',
         featured: false,
     },
