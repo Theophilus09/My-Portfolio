@@ -21,11 +21,7 @@ export interface Project {
 
 export interface SkillCategory {
     title: string;
-    description?: string;
-    skills: {
-        name: string;
-        detail?: string;
-    }[];
+    skills: string[];
 }
 
 export interface Experience {
