@@ -9,9 +9,9 @@ export const Experience = () => {
         <section id="experience" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 04 / EXPERIENCE"
-                title="Engineering Experience & History"
-                subtitle="Practical software engineering roles and internships applying component architecture, responsive design, and version-controlled collaboration."
-                annotation="CHRONOLOGY // 2023–2026"
+                title="Experience"
+                subtitle="Software internships, open-source contributions, and engineering support roles."
+                annotation="2023–2026"
             />
 
             {/* Vertical Timeline with Thin Orange Line */}
