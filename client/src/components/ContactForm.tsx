@@ -1,5 +1,5 @@
 // client/src/components/ContactForm.tsx
-import { useState, type FormEvent } from 'react';
+import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 interface FormState {
@@ -7,7 +7,7 @@ interface FormState {
     email: string;
     subject: string;
     message: string;
-    honeypot: string; // Anti-bot trap: hidden from humans, bots fill it out
+    honeypot: string; // Anti-bot trap checked on the server
 }
 
 export const ContactForm = () => {
@@ -21,18 +21,27 @@ export const ContactForm = () => {
 
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
+    const [isWakingUp, setIsWakingUp] = useState(false);
+    const wakeTimerRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (wakeTimerRef.current !== null) {
+                window.clearTimeout(wakeTimerRef.current);
+            }
+        };
+    }, []);
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
 
-        // Bot detection check
-        if (formData.honeypot) {
-            setStatus('success'); // Silently drop spam without error
-            return;
-        }
-
         setStatus('loading');
         setErrorMessage('');
+        setIsWakingUp(false);
+
+        wakeTimerRef.current = window.setTimeout(() => {
+            setIsWakingUp(true);
+        }, 5000);
 
         try {
             const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/contact';
@@ -45,13 +54,24 @@ export const ContactForm = () => {
                     email: formData.email,
                     subject: formData.subject,
                     message: formData.message,
+                    honeypot: formData.honeypot,
                 }),
             });
 
-            const data = await response.json();
+            const rawText = await response.text();
+            let data: { message?: string } | null = null;
+            if (rawText) {
+                try {
+                    data = JSON.parse(rawText) as { message?: string };
+                } catch {
+                    data = null;
+                }
+            }
 
             if (!response.ok) {
-                throw new Error(data.message || 'Something went wrong. Please try again later.');
+                throw new Error(
+                    data?.message || 'Something went wrong. Please try again later.'
+                );
             }
 
             setStatus('success');
@@ -61,16 +81,23 @@ export const ContactForm = () => {
             setErrorMessage(
                 err instanceof Error ? err.message : 'Unable to connect to server. Please try again.'
             );
+        } finally {
+            if (wakeTimerRef.current !== null) {
+                window.clearTimeout(wakeTimerRef.current);
+                wakeTimerRef.current = null;
+            }
+            setIsWakingUp(false);
         }
     };
 
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Honeypot field (hidden offscreen and aria-hidden) */}
+            {/* Honeypot field (hidden from humans, checked server-side) */}
             <div className="hidden" aria-hidden="true">
                 <label htmlFor="hp_field">Do not fill this out</label>
                 <input
                     id="hp_field"
+                    name="honeypot"
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"
@@ -92,6 +119,8 @@ export const ContactForm = () => {
                         id="name"
                         type="text"
                         required
+                        minLength={2}
+                        maxLength={100}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Johnson"
@@ -111,6 +140,7 @@ export const ContactForm = () => {
                         id="email"
                         type="email"
                         required
+                        maxLength={254}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. alex@company.com"
@@ -131,6 +161,8 @@ export const ContactForm = () => {
                     id="subject"
                     type="text"
                     required
+                    minLength={3}
+                    maxLength={150}
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="e.g. Role inquiry or project question"
@@ -149,6 +181,8 @@ export const ContactForm = () => {
                 <textarea
                     id="message"
                     required
+                    minLength={10}
+                    maxLength={5000}
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -156,6 +190,17 @@ export const ContactForm = () => {
                     className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-700 dark:focus:border-orange-500 focus:ring-1 focus:ring-orange-700 dark:focus:ring-orange-500 transition-colors resize-none"
                 />
             </div>
+
+            {/* Cold-start notice after 5 seconds */}
+            {status === 'loading' && isWakingUp && (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="p-3.5 rounded-sm bg-canvas border border-hairline-strong text-muted text-xs font-mono"
+                >
+                    Server is waking up, this can take a minute.
+                </div>
+            )}
 
             {/* Success Feedback Alert */}
             {status === 'success' && (
