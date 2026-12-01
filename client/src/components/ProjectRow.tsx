@@ -1,6 +1,6 @@
 // client/src/components/ProjectRow.tsx
 import React from 'react';
-import { ExternalLink, ArrowUpRight, Check } from 'lucide-react';
+import { ExternalLink, Check } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { BrowserFrame } from './BrowserFrame';
 import { CornerMarks } from './CornerMarks';
@@ -60,16 +60,38 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                         {project.title}
                     </h3>
 
-                    {/* Concise 2-line Description */}
+                    {/* Concise Description */}
                     <p className="text-muted text-sm sm:text-base leading-relaxed font-sans">
                         {project.description}
                     </p>
 
+                    {/* Problem & Hardest Part (hidden when empty) */}
+                    {(project.problem || project.hardestPart) && (
+                        <div className="space-y-2 text-xs font-sans">
+                            {project.problem && (
+                                <div className="p-3 bg-paper rounded-sm border border-hairline">
+                                    <span className="font-mono text-xs uppercase tracking-wider font-semibold text-ink block mb-0.5">
+                                        Problem
+                                    </span>
+                                    <p className="text-muted leading-relaxed">{project.problem}</p>
+                                </div>
+                            )}
+                            {project.hardestPart && (
+                                <div className="p-3 bg-paper rounded-sm border border-hairline">
+                                    <span className="font-mono text-xs uppercase tracking-wider font-semibold text-ink block mb-0.5">
+                                        Hardest part
+                                    </span>
+                                    <p className="text-muted leading-relaxed">{project.hardestPart}</p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
                     {/* What I Built - Engineering Bullet Points */}
                     <div className="p-3.5 bg-canvas rounded-sm border border-hairline space-y-2">
-                        <p className="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink flex items-center gap-1.5">
+                        <p className="font-mono text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-1.5">
                             <span className="w-1 h-1 bg-orange-500 rounded-none inline-block" />
-                            WHAT I BUILT // SCOPE
+                            WHAT I BUILT
                         </p>
                         <ul className="space-y-1.5 font-sans text-xs text-muted">
                             {project.whatIBuilt.map((point, ptIdx) => (
@@ -86,7 +108,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                         {project.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="px-2 py-0.5 rounded-sm bg-paper border border-hairline text-[11px] font-mono text-muted"
+                                className="px-2 py-0.5 rounded-sm bg-paper border border-hairline text-xs font-mono text-muted"
                             >
                                 {tag}
                             </span>
@@ -95,7 +117,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
 
                     {/* Action Links */}
                     <div className="flex flex-wrap items-center gap-3 pt-3">
-                        {project.liveUrl ? (
+                        {project.liveUrl && (
                             <a
                                 href={project.liveUrl}
                                 target="_blank"
@@ -104,14 +126,6 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                             >
                                 <span>Live Preview</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                        ) : (
-                            <a
-                                href="#contact"
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-canvas border border-dashed border-hairline-strong text-muted hover:text-ink font-mono text-xs uppercase tracking-wider transition-colors"
-                            >
-                                <span>Demo on Request</span>
-                                <ArrowUpRight className="w-3.5 h-3.5 text-orange-500" />
                             </a>
                         )}
 

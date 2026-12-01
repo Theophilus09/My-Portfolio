@@ -6,8 +6,8 @@ import { projectsData } from '../data/projects';
 import { type ProjectCategory } from '../types';
 
 const FILTER_TABS: { label: string; value: ProjectCategory }[] = [
-    { label: 'ALL SHEETS', value: 'All' },
-    { label: 'REACT', value: 'React' },
+    { label: 'ALL', value: 'All' },
+    { label: 'FULL-STACK', value: 'Full-Stack' },
     { label: 'FRONTEND', value: 'Frontend' },
     { label: 'OPEN SOURCE', value: 'Open Source' },
 ];

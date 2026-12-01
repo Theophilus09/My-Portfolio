@@ -50,7 +50,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     // Format display URL for the address bar
     const displayUrl = url
         ? url.replace(/^https?:\/\//, '').replace(/\/$/, '')
-        : `app.theophilus.dev/${projectTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        : projectTitle;
 
     return (
         <div
