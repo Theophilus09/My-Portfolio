@@ -24,7 +24,7 @@ export const About = () => {
     return (
         <section id="about" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                sheetNumber="SHEET 01 / ABOUT"
+                sheetNumber="SHEET 04 / ABOUT"
                 title="About"
                 subtitle="From mechanical engineering to building web applications with React and Node.js."
                 annotation="BACKGROUND"

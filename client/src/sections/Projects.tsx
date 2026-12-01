@@ -23,7 +23,7 @@ export const Projects = () => {
     return (
         <section id="projects" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                sheetNumber="SHEET 03 / PROJECTS"
+                sheetNumber="SHEET 01 / PROJECTS"
                 title="Projects"
                 subtitle="Selected full-stack, frontend, and open-source web applications with live demos and source repositories."
                 annotation="SELECTED WORK"

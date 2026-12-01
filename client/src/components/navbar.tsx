@@ -5,10 +5,10 @@ import { ThemeToggle } from './ThemeToggle';
 import { resumeUrl } from '../data';
 
 const NAV_ITEMS = [
-    { label: '01. About', href: '#about' },
-    { label: '02. Stack', href: '#skills' },
-    { label: '03. Projects', href: '#projects' },
-    { label: '04. Experience', href: '#experience' },
+    { label: '01. Projects', href: '#projects' },
+    { label: '02. Experience', href: '#experience' },
+    { label: '03. Skills', href: '#skills' },
+    { label: '04. About', href: '#about' },
     { label: '05. Education', href: '#education' },
     { label: '06. Contact', href: '#contact' },
 ];

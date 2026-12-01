@@ -4,14 +4,11 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ContactForm } from '../components/ContactForm';
 import { SpecRow } from '../components/SpecRow';
 import { CornerMarks } from '../components/CornerMarks';
-import { Copy, Check, ArrowUpRight } from 'lucide-react';
+import { Copy, Check, ArrowUpRight, Mail } from 'lucide-react';
 import {
     GithubIcon,
     LinkedinIcon,
     XIcon,
-    WhatsappIcon,
-    TelegramIcon,
-    InstagramIcon,
 } from '../components/Icons';
 import { socials } from '../data';
 
@@ -26,12 +23,10 @@ export const Contact = () => {
     };
 
     const contactSocials = [
-        { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09' },
-        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade-022040348' },
-        { name: 'X / Twitter', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44' },
-        { name: 'WhatsApp', url: socials.whatsapp, icon: WhatsappIcon, handle: '+2348120271910' },
-        { name: 'Telegram', url: socials.telegram, icon: TelegramIcon, handle: '+2348120271910' },
-        { name: 'Instagram', url: socials.instagram, icon: InstagramIcon, handle: '@ajibade_theophilus' },
+        { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09', external: true },
+        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade-022040348', external: true },
+        { name: 'Email', url: socials.email, icon: Mail, handle: email, external: false },
+        { name: 'X', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44', external: true },
     ];
 
     return (
@@ -104,9 +99,11 @@ export const Contact = () => {
                                             <a
                                                 key={item.name}
                                                 href={item.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex items-center justify-between p-2 bg-paper border border-hairline hover:border-hairline-strong rounded-sm text-muted hover:text-ink transition-colors group"
+                                                target={item.external ? '_blank' : undefined}
+                                                rel={item.external ? 'noopener noreferrer' : undefined}
+                                                aria-label={`${item.name}: ${item.handle}`}
+                                                title={`${item.name}: ${item.handle}`}
+                                                className="flex items-center justify-between p-2.5 bg-paper border border-hairline hover:border-hairline-strong rounded-sm text-muted hover:text-ink transition-colors group"
                                             >
                                                 <span className="flex items-center gap-1.5 text-[11px] truncate">
                                                     <IconComponent className="w-3 h-3 text-orange-500 shrink-0" />

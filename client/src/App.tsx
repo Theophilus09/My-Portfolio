@@ -22,12 +22,12 @@ export default function App() {
       <Navbar />
 
       {/* Main Drafting Sheet Viewports */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 relative z-10">
+      <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 relative z-10">
         <Hero />
-        <About />
-        <Skills />
         <Projects />
         <Experience />
+        <Skills />
+        <About />
         <Education />
         <Contact />
       </main>

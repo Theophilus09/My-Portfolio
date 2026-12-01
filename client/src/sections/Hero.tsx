@@ -1,13 +1,10 @@
 // client/src/sections/Hero.tsx
 import { useState } from 'react';
-import { ArrowDown, FileDown } from 'lucide-react';
+import { ArrowDown, FileDown, Mail } from 'lucide-react';
 import {
     GithubIcon,
     LinkedinIcon,
     XIcon,
-    WhatsappIcon,
-    TelegramIcon,
-    InstagramIcon,
 } from '../components/Icons';
 import { resumeUrl, socials } from '../data';
 import { CornerMarks } from '../components/CornerMarks';
@@ -16,12 +13,10 @@ export const Hero = () => {
     const [imageError, setImageError] = useState(false);
 
     const socialChannels = [
-        { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09' },
-        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade-022040348' },
-        { name: 'X', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44' },
-        { name: 'WhatsApp', url: socials.whatsapp, icon: WhatsappIcon, handle: '+2348120271910' },
-        { name: 'Telegram', url: socials.telegram, icon: TelegramIcon, handle: '+2348120271910' },
-        { name: 'Instagram', url: socials.instagram, icon: InstagramIcon, handle: '@ajibade_theophilus' },
+        { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09', external: true },
+        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade-022040348', external: true },
+        { name: 'Email', url: socials.email, icon: Mail, handle: 'ajibadetheophilus217@gmail.com', external: false },
+        { name: 'X', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44', external: true },
     ];
 
     return (
@@ -89,11 +84,11 @@ export const Hero = () => {
                                     <a
                                         key={item.name}
                                         href={item.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={item.name}
+                                        target={item.external ? '_blank' : undefined}
+                                        rel={item.external ? 'noopener noreferrer' : undefined}
+                                        aria-label={`${item.name}: ${item.handle}`}
                                         title={`${item.name}: ${item.handle}`}
-                                        className="inline-flex items-center gap-1.5 py-1 px-2 text-muted hover:text-orange-500 hover:bg-canvas rounded-sm border border-transparent hover:border-hairline transition-colors text-[11px]"
+                                        className="inline-flex items-center gap-1.5 py-1 px-2 text-muted hover:text-orange-700 dark:hover:text-orange-400 hover:bg-canvas rounded-sm border border-transparent hover:border-hairline transition-colors text-xs"
                                     >
                                         <IconComponent className="w-3.5 h-3.5 shrink-0" />
                                         <span className="hidden sm:inline">{item.name}</span>

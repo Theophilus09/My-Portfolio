@@ -8,7 +8,7 @@ export const Experience = () => {
     return (
         <section id="experience" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                sheetNumber="SHEET 04 / EXPERIENCE"
+                sheetNumber="SHEET 02 / EXPERIENCE"
                 title="Experience"
                 subtitle="Software internships, open-source contributions, and engineering support roles."
                 annotation="2023–2026"

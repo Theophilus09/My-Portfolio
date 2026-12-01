@@ -7,7 +7,7 @@ export const Skills = () => {
     return (
         <section id="skills" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
-                sheetNumber="SHEET 02 / SKILLS"
+                sheetNumber="SHEET 03 / SKILLS"
                 title="Skills & Tools"
                 subtitle="Technologies I use across frontend interfaces, backend APIs, and deployment."
                 annotation="TECH STACK"
