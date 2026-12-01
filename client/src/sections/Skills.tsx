@@ -53,13 +53,8 @@ export const Skills = () => {
                                             </div>
 
                                             {/* Scope & Details */}
-                                            <div className="col-span-10 sm:col-span-7 text-muted font-sans leading-relaxed">
+                                            <div className="col-span-12 sm:col-span-9 text-muted font-sans leading-relaxed">
                                                 {skill.detail}
-                                            </div>
-
-                                            {/* Discipline Tag */}
-                                            <div className="col-span-2 hidden sm:flex justify-end font-mono text-[10px] text-dim uppercase">
-                                                <span>SPEC // OK</span>
                                             </div>
                                         </div>
                                     ))}

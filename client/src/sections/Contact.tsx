@@ -38,9 +38,9 @@ export const Contact = () => {
         <section id="contact" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 06 / CONTACT"
-                title="Direct Inquiries & Collaboration"
-                subtitle="Whether you are hiring for an engineering role, building a design system, or discussing a contract—my inbox is open."
-                annotation="COMMUNICATION // PROTOCOL-TCP"
+                title="Contact"
+                subtitle="Available for full-time roles, remote or Lagos (hybrid/on-site). Reach out by email or use the form below."
+                annotation="GET IN TOUCH"
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -88,10 +88,8 @@ export const Contact = () => {
 
                             {/* Small Spec-Sheet Rows */}
                             <div className="pt-2">
-                                <SpecRow label="LOCATION" value="Lagos, Nigeria (UTC+1)" />
-                                <SpecRow label="AVAILABILITY" value="Immediate / Full-Time & Remote" />
-                                <SpecRow label="TIMEZONE FLEX" value="US / EU / Global Overlap" />
-                                <SpecRow label="RESPONSE TIME" value="Within 24 Hours" />
+                                <SpecRow label="Location" value="Lagos, Nigeria (UTC+1)" />
+                                <SpecRow label="Availability" value="Full-time, remote or Lagos (hybrid/on-site)" />
                             </div>
 
                             {/* Channels Section */}
@@ -129,15 +127,14 @@ export const Contact = () => {
                     <CornerMarks>
                         <div className="border border-hairline-strong rounded-sm bg-canvas p-6 sm:p-8 shadow-elevation dark:shadow-elevation-dark space-y-4">
                             {/* Form Header */}
-                            <div className="flex items-center justify-between pb-3 mb-2 border-b border-hairline font-mono text-[10px] text-dim uppercase">
+                            <div className="flex items-center justify-between pb-3 mb-2 border-b border-hairline font-mono text-xs text-dim uppercase">
                                 <span className="font-semibold text-ink">
-                                    DISPATCH FORM // RESEND ENDPOINT
+                                    Send me a message
                                 </span>
-                                <span>SSL ENCRYPTED</span>
                             </div>
 
-                            <p className="font-sans text-xs text-muted">
-                                Fill in the engineering specification below. All transmissions route directly to my inbox via an Express/Resend microservice.
+                            <p className="font-sans text-sm text-muted">
+                                Fill out the form below and your message will go straight to my inbox.
                             </p>
 
                             <ContactForm />

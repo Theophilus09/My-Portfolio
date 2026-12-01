@@ -123,12 +123,12 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
                         </div>
 
                         {/* Bottom Status Rule */}
-                        <div className="flex items-center justify-between font-mono text-[9px] text-dim">
+                        <div className="flex items-center justify-between font-mono text-xs text-dim">
                             <span className="flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 bg-orange-500 inline-block" />
-                                SPECIFICATION COMPLETE
+                                <span className="w-1.5 h-1.5 bg-orange-500 inline-block" aria-hidden="true" />
+                                PREVIEW PLACEHOLDER
                             </span>
-                            <span>TOLERANCE ±0.00</span>
+                            <span>16:10</span>
                         </div>
                     </div>
                 )}

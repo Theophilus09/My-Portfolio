@@ -24,9 +24,9 @@ export const Projects = () => {
         <section id="projects" className="scroll-mt-20 py-20 md:py-24 border-b border-hairline relative">
             <SectionHeading
                 sheetNumber="SHEET 03 / PROJECTS"
-                title="Case Studies & Interface Systems"
-                subtitle="Detailed technical breakdowns of deployed web applications, e-commerce storefronts, and open-source contributions."
-                annotation="CATALOG // PROD-RELEASE"
+                title="Projects"
+                subtitle="Selected full-stack, frontend, and open-source web applications with live demos and source repositories."
+                annotation="SELECTED WORK"
             />
 
             {/* Underlined Monospace Filter Tabs */}

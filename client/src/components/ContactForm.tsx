@@ -142,9 +142,9 @@ export const ContactForm = () => {
             <div>
                 <label
                     htmlFor="message"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                    className="block font-mono text-xs uppercase tracking-wider text-muted mb-1 font-semibold"
                 >
-                    04. Message Scope <span className="text-orange-500">*</span>
+                    04. Message <span className="text-orange-500">*</span>
                 </label>
                 <textarea
                     id="message"
@@ -152,7 +152,7 @@ export const ContactForm = () => {
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Outline your project scope, timeline, stack, or role details..."
+                    placeholder="Write your message here..."
                     className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none"
                 />
             </div>
@@ -165,9 +165,9 @@ export const ContactForm = () => {
                 >
                     <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
                     <div>
-                        <strong className="block text-ink font-semibold">TRANSMISSION DELIVERED //</strong>
+                        <strong className="block text-ink font-semibold">Message sent</strong>
                         <span className="text-muted font-sans text-xs">
-                            Your message was dispatched via the Resend API pipeline. I will review your inquiry and respond within 24 hours.
+                            Thanks for reaching out. Your message has been sent and I will get back to you soon.
                         </span>
                     </div>
                 </div>
@@ -181,7 +181,7 @@ export const ContactForm = () => {
                 >
                     <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                     <div>
-                        <strong className="block text-red-600 dark:text-red-400 font-semibold">TRANSMISSION FAILED //</strong>
+                        <strong className="block text-red-600 dark:text-red-400 font-semibold">Could not send message</strong>
                         <span className="text-muted font-sans text-xs">{errorMessage}</span>
                     </div>
                 </div>
@@ -196,11 +196,11 @@ export const ContactForm = () => {
                 {status === 'loading' ? (
                     <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>DISPATCHING VIA API...</span>
+                        <span>Sending...</span>
                     </>
                 ) : (
                     <>
-                        <span>TRANSMIT MESSAGE</span>
+                        <span>Send message</span>
                         <Send className="w-3.5 h-3.5" />
                     </>
                 )}

@@ -20,12 +20,11 @@ export const Education = () => {
                     {/* Drawing Title-Block Box */}
                     <div className="border border-hairline-strong rounded-sm bg-canvas shadow-elevation dark:shadow-elevation-dark overflow-hidden">
                         {/* Title Block Top Ribbon */}
-                        <div className="flex items-center justify-between px-4 py-2.5 bg-canvas-subtle border-b border-hairline-strong font-mono text-[10px] text-muted uppercase tracking-wider select-none">
+                        <div className="flex items-center justify-between px-4 py-2.5 bg-canvas-subtle border-b border-hairline-strong font-mono text-xs text-muted uppercase tracking-wider select-none">
                             <span className="flex items-center gap-1.5 font-semibold text-ink">
-                                <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" />
-                                DRAWING TITLE BLOCK // FORMAL ENGINEERING DEGREE
+                                <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" aria-hidden="true" />
+                                DEGREE RECORD
                             </span>
-                            <span>CERTIFICATE ID: LAU-ME-2024</span>
                         </div>
 
                         {/* Title Block Grid Cells */}
@@ -58,27 +57,13 @@ export const Education = () => {
                             <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-canvas/40 space-y-4 font-mono text-xs">
                                 <div className="space-y-3">
                                     <div>
-                                        <span className="text-[10px] text-dim uppercase tracking-wider block">
-                                            STATUS // CONFERRED
+                                        <span className="text-xs text-dim uppercase tracking-wider block">
+                                            GRADUATED
                                         </span>
                                         <span className="text-ink font-semibold">
                                             {edu.period}
                                         </span>
                                     </div>
-
-                                    <div>
-                                        <span className="text-[10px] text-dim uppercase tracking-wider block">
-                                            CURRICULUM RIGOR
-                                        </span>
-                                        <span className="text-muted text-[11px]">
-                                            Mathematics, Thermodynamics, Materials, Control Systems
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div className="pt-3 border-t border-hairline flex items-center justify-between text-[10px] text-dim">
-                                    <span>ACCREDITATION</span>
-                                    <span className="text-ink font-bold">NUC APPROVED</span>
                                 </div>
                             </div>
                         </div>
