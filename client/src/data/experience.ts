@@ -7,7 +7,7 @@ export const experienceData: Experience[] = [
         role: 'Web Development Intern',
         company: 'CodeAlpha',
         employmentType: 'Internship',
-        period: 'May 2026 – Aug 2026',
+        period: 'May 2025 – Aug 2025',
         location: 'Remote',
         highlights: [
             'Developed responsive frontend web applications and interactive UI components using modern JavaScript frameworks.',

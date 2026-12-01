@@ -18,7 +18,7 @@ export const Hero = () => {
 
     const socialChannels = [
         { name: 'GitHub', url: socials.github, icon: GithubIcon, handle: 'Theophilus09' },
-        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade' },
+        { name: 'LinkedIn', url: socials.linkedin, icon: LinkedinIcon, handle: 'theophilus-ajibade-022040348' },
         { name: 'X', url: socials.twitter, icon: XIcon, handle: '@TheoAjibade44' },
         { name: 'WhatsApp', url: socials.whatsapp, icon: WhatsappIcon, handle: '+2348120271910' },
         { name: 'Telegram', url: socials.telegram, icon: TelegramIcon, handle: '+2348120271910' },
