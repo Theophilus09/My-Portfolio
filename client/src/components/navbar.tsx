@@ -89,16 +89,16 @@ export const Navbar = () => {
                 {/* Brand Logo: Clean & Compact */}
                 <a
                     href="#home"
-                    className="flex flex-col text-ink hover:text-orange-500 transition-colors group focus-visible:outline-2 focus-visible:outline-orange-500 shrink-0"
+                    className="flex flex-col text-ink hover:text-orange-700 dark:hover:text-orange-400 transition-colors group focus-visible:outline-2 focus-visible:outline-orange-700 dark:focus-visible:outline-orange-400 shrink-0"
                 >
                     <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 bg-orange-500 rounded-none inline-block group-hover:scale-125 transition-transform" />
+                        <span className="w-2 h-2 bg-orange-700 dark:bg-orange-500 rounded-none inline-block group-hover:scale-125 transition-transform" aria-hidden="true" />
                         <span className="font-display font-bold text-sm sm:text-base tracking-tight leading-none">
                             T. AJIBADE
                         </span>
                     </div>
-                    <span className="font-mono text-[9px] text-muted tracking-widest pl-3.5 uppercase leading-none mt-1">
-                        Frontend Developer
+                    <span className="font-mono text-xs text-muted pl-3.5 leading-none mt-0.5">
+                        Developer
                     </span>
                 </a>
 
@@ -126,20 +126,21 @@ export const Navbar = () => {
                         download="Theophilus_Taiwo_Ajibade_CV.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="Download CV (PDF)"
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-hairline hover:border-hairline-strong bg-canvas/40 hover:bg-canvas text-ink text-xs font-mono transition-colors"
                         title="Download CV (PDF)"
                     >
-                        <FileDown className="w-3.5 h-3.5 text-muted" />
-                        <span className="text-[11px] uppercase tracking-wider font-semibold">CV</span>
+                        <FileDown className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+                        <span className="text-xs uppercase tracking-wider font-semibold">CV</span>
                     </a>
 
                     {/* Orange Let's Connect CTA */}
                     <a
                         href="#contact"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-orange-700 hover:bg-orange-800 dark:bg-orange-500 dark:hover:bg-orange-400 text-white dark:text-[#0E0E0C] font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
                     >
                         <span>Let's Connect</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                 </div>
 
@@ -155,9 +156,9 @@ export const Navbar = () => {
                         aria-expanded={isOpen}
                         aria-controls="mobile-navigation-drawer"
                         aria-label={isOpen ? 'Close navigation drawer' : 'Open navigation drawer'}
-                        className="p-1.5 rounded-sm border border-hairline-strong text-ink hover:bg-canvas transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 cursor-pointer"
+                        className="p-1.5 rounded-sm border border-hairline-strong text-ink hover:bg-canvas transition-colors focus-visible:outline-2 focus-visible:outline-orange-700 dark:focus-visible:outline-orange-400 cursor-pointer"
                     >
-                        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                        {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
                     </button>
                 </div>
             </div>
@@ -173,9 +174,9 @@ export const Navbar = () => {
                     className="nav:hidden fixed inset-x-0 top-[56px] sm:top-[64px] bottom-0 bg-paper border-b border-hairline-strong px-6 py-6 overflow-y-auto flex flex-col justify-between shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                 >
                     <div className="space-y-4">
-                        <div className="flex items-center justify-between font-mono text-[10px] text-dim uppercase tracking-widest pb-2 border-b border-hairline">
-                            <span>SHEET DIRECTORY // MENU</span>
-                            <span className="text-orange-500">[ESC TO CLOSE]</span>
+                        <div className="flex items-center justify-between font-mono text-xs text-dim uppercase tracking-widest pb-2 border-b border-hairline">
+                            <span>MENU</span>
+                            <span className="text-orange-700 dark:text-orange-400">[ESC TO CLOSE]</span>
                         </div>
 
                         {/* Navigation Links */}
@@ -188,7 +189,7 @@ export const Navbar = () => {
                                     className="flex items-center justify-between py-2.5 px-3 rounded-sm text-ink hover:bg-canvas border-b border-hairline/60 transition-colors"
                                 >
                                     <span>{item.label}</span>
-                                    <span className="text-orange-500 text-xs">↗</span>
+                                    <span className="text-orange-700 dark:text-orange-400 text-xs" aria-hidden="true">↗</span>
                                 </a>
                             ))}
                         </nav>
@@ -204,17 +205,17 @@ export const Navbar = () => {
                             onClick={closeDrawer}
                             className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-sm border border-hairline-strong text-ink font-mono text-xs uppercase tracking-wider bg-canvas hover:bg-canvas-subtle transition-colors"
                         >
-                            <FileDown className="w-4 h-4 text-orange-500" />
+                            <FileDown className="w-4 h-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
                             <span>Download CV (PDF)</span>
                         </a>
 
                         <a
                             href="#contact"
                             onClick={closeDrawer}
-                            className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-sm bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase tracking-wider font-semibold shadow-sm"
+                            className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-sm bg-orange-700 hover:bg-orange-800 dark:bg-orange-500 dark:hover:bg-orange-400 text-white dark:text-[#0E0E0C] font-mono text-xs uppercase tracking-wider font-semibold shadow-sm"
                         >
                             <span>Let's Connect</span>
-                            <ArrowUpRight className="w-4 h-4" />
+                            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </a>
                     </div>
                 </div>

@@ -23,13 +23,13 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             } max-w-4xl relative`}
         >
             {/* Top Sheet Label Bar with hairline divider */}
-            <div className="flex items-center justify-between gap-4 pb-2 mb-3 border-b border-hairline font-mono text-[11px] uppercase tracking-blueprint text-muted select-none">
+            <div className="flex items-center justify-between gap-4 pb-2 mb-3 border-b border-hairline font-mono text-xs uppercase tracking-blueprint text-muted select-none">
                 <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" />
+                    <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 rounded-none inline-block" aria-hidden="true" />
                     <span className="font-semibold text-ink">{sheetNumber}</span>
                 </div>
                 {annotation && (
-                    <span className="text-[10px] text-dim hidden sm:inline">
+                    <span className="text-xs text-dim hidden sm:inline">
                         [{annotation}]
                     </span>
                 )}

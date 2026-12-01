@@ -57,9 +57,9 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
             className={`border border-hairline-strong rounded-sm bg-canvas overflow-hidden shadow-elevation dark:shadow-elevation-dark transition-all duration-200 ${className}`}
         >
             {/* Browser Window Header */}
-            <div className="flex items-center justify-between px-3 py-2 bg-canvas-subtle border-b border-hairline text-[10px] font-mono select-none">
+            <div className="flex items-center justify-between px-3 py-2 bg-canvas-subtle border-b border-hairline text-xs font-mono select-none">
                 {/* Window Controls */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="w-2.5 h-2.5 rounded-full border border-hairline bg-paper inline-block" />
                     <span className="w-2.5 h-2.5 rounded-full border border-hairline bg-paper inline-block" />
                     <span className="w-2.5 h-2.5 rounded-full border border-hairline bg-paper inline-block" />
@@ -68,12 +68,12 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
                 {/* Minimal Address Bar */}
                 <div className="flex-1 max-w-xs mx-3 px-2 py-0.5 rounded-sm bg-paper border border-hairline text-dim flex items-center justify-between truncate">
                     <span className="truncate text-ink">{displayUrl}</span>
-                    {url && <ExternalLink className="w-2.5 h-2.5 ml-1 shrink-0 text-muted" />}
+                    {url && <ExternalLink className="w-3 h-3 ml-1 shrink-0 text-muted" aria-hidden="true" />}
                 </div>
 
                 {/* Dimension / Viewport Spec */}
-                <span className="text-dim text-[9px] hidden sm:inline uppercase">
-                    1440 × 900 // 16:10
+                <span className="text-dim text-xs hidden sm:inline uppercase">
+                    16:10
                 </span>
             </div>
 
@@ -103,29 +103,29 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
                     /* Technical Blueprint Schematic Placeholder */
                     <div className="w-full h-full p-6 flex flex-col justify-between bg-blueprint-grid relative select-none">
                         {/* Blueprint Registration Marks */}
-                        <div className="flex items-center justify-between font-mono text-[9px] text-dim uppercase">
-                            <span>SEC // VIEWPORT-A</span>
-                            <span>SCALE // 1:1</span>
+                        <div className="flex items-center justify-between font-mono text-xs text-dim uppercase">
+                            <span>PREVIEW</span>
+                            <span>16:10</span>
                         </div>
 
                         {/* Center Blueprint Annotation */}
                         <div className="text-center my-auto px-4 py-6 border border-dashed border-hairline rounded-sm bg-canvas/40 max-w-sm mx-auto">
-                            <Compass className="w-6 h-6 text-orange-500 mx-auto mb-2 opacity-80" />
+                            <Compass className="w-6 h-6 text-orange-700 dark:text-orange-400 mx-auto mb-2" aria-hidden="true" />
                             <p className="font-mono text-xs font-semibold text-ink uppercase tracking-wider mb-1">
                                 {projectTitle}
                             </p>
-                            <p className="font-mono text-[10px] text-dim mb-3">
-                                [SCHEMATIC VIEW // WIREFRAME]
+                            <p className="font-mono text-xs text-dim mb-3">
+                                Preview image unavailable
                             </p>
-                            <div className="px-2 py-1 bg-paper border border-hairline text-[10px] font-mono text-muted text-left break-all">
-                                <span className="text-orange-500 font-semibold">ASSET SLOT:</span> {expectedPath}
+                            <div className="px-2 py-1 bg-paper border border-hairline text-xs font-mono text-muted text-left break-all">
+                                <span className="text-orange-700 dark:text-orange-400 font-semibold">ASSET:</span> {expectedPath}
                             </div>
                         </div>
 
                         {/* Bottom Status Rule */}
                         <div className="flex items-center justify-between font-mono text-xs text-dim">
                             <span className="flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 bg-orange-500 inline-block" aria-hidden="true" />
+                                <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 inline-block" aria-hidden="true" />
                                 PREVIEW PLACEHOLDER
                             </span>
                             <span>16:10</span>

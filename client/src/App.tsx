@@ -11,7 +11,15 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-paper text-ink font-sans transition-colors duration-200 relative overflow-x-hidden selection:bg-orange-500/20 selection:text-orange-700 dark:selection:text-orange-300">
+    <div className="min-h-screen bg-paper text-ink font-sans transition-colors duration-200 relative overflow-x-hidden selection:bg-orange-700/20 selection:text-orange-700 dark:selection:bg-orange-500/25 dark:selection:text-orange-300">
+      {/* Skip to content link for keyboard navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-orange-700 focus:text-white dark:focus:bg-orange-500 dark:focus:text-[#0E0E0C] focus:font-mono focus:text-xs focus:font-semibold shadow-md"
+      >
+        Skip to content
+      </a>
+
       {/* Subtle Blueprint Drafting Grid Texture */}
       <div
         aria-hidden="true"

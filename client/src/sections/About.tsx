@@ -68,7 +68,7 @@ export const About = () => {
                         <div className="border border-hairline-strong rounded-sm bg-canvas p-6 shadow-elevation dark:shadow-elevation-dark space-y-4">
                             <div className="flex items-center justify-between pb-2 border-b border-hairline font-mono text-xs text-dim uppercase">
                                 <span className="flex items-center gap-1.5 text-ink font-semibold">
-                                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" aria-hidden="true" />
+                                    <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 rounded-none inline-block" aria-hidden="true" />
                                     HOW I WORK
                                 </span>
                             </div>
@@ -80,7 +80,7 @@ export const About = () => {
                                         className="p-3.5 bg-paper border border-hairline rounded-sm hover:border-hairline-strong transition-colors"
                                     >
                                         <div className="flex items-baseline gap-2 mb-1">
-                                            <span className="font-mono text-orange-500 text-xs font-bold">
+                                            <span className="font-mono text-orange-700 dark:text-orange-400 text-xs font-bold">
                                                 [{item.num}]
                                             </span>
                                             <h3 className="font-mono text-xs font-bold text-ink uppercase tracking-wide">

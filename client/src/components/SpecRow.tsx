@@ -16,13 +16,13 @@ export const SpecRow: React.FC<SpecRowProps> = ({
 }) => {
     return (
         <div className={`flex items-baseline justify-between gap-4 py-2 border-b border-hairline text-xs ${className}`}>
-            <span className="font-mono text-muted uppercase tracking-wider shrink-0 text-[11px]">
+            <span className="font-mono text-muted uppercase tracking-wider shrink-0 text-xs">
                 {label}
             </span>
-            <span className="h-px border-b border-dotted border-hairline flex-1 mx-2 hidden sm:inline-block" />
+            <span className="h-px border-b border-dotted border-hairline flex-1 mx-2 hidden sm:inline-block" aria-hidden="true" />
             <span
-                className={`text-ink font-medium text-right truncate ${
-                    monoValue ? 'font-mono text-[11px]' : 'font-sans text-xs'
+                className={`text-ink font-medium text-right ${
+                    monoValue ? 'font-mono text-xs' : 'font-sans text-xs'
                 }`}
             >
                 {value}

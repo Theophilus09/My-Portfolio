@@ -44,39 +44,39 @@ export const Contact = () => {
                     <CornerMarks>
                         <div className="border border-hairline-strong rounded-sm bg-canvas p-6 sm:p-7 shadow-elevation dark:shadow-elevation-dark space-y-5">
                             {/* Header Rule */}
-                            <div className="flex items-center justify-between pb-2 border-b border-hairline font-mono text-[10px] text-dim uppercase">
+                            <div className="flex items-center justify-between pb-2 border-b border-hairline font-mono text-xs text-dim uppercase">
                                 <span className="flex items-center gap-1.5 text-ink font-semibold">
-                                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-none inline-block" />
-                                    PRIMARY DISPATCH CHANNEL
+                                    <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 rounded-none inline-block" aria-hidden="true" />
+                                    DIRECT CONTACT
                                 </span>
-                                <span>STATUS: ACTIVE</span>
                             </div>
 
                             {/* Big Copyable Email Box */}
                             <div>
-                                <span className="font-mono text-[10px] uppercase text-dim tracking-widest block mb-1">
-                                    DIRECT EMAIL ADDRESS //
+                                <span className="font-mono text-xs uppercase text-dim tracking-wider block mb-1">
+                                    Email
                                 </span>
                                 <button
                                     onClick={handleCopyEmail}
                                     type="button"
+                                    aria-label={copied ? 'Email copied to clipboard' : 'Copy email address to clipboard'}
                                     className="w-full text-left p-3.5 bg-paper border border-hairline hover:border-hairline-strong rounded-sm transition-all group flex items-center justify-between gap-2 cursor-pointer"
                                     title="Click to copy email address"
                                 >
-                                    <span className="font-mono text-xs sm:text-sm font-semibold text-ink group-hover:text-orange-500 transition-colors truncate">
+                                    <span className="font-mono text-xs sm:text-sm font-semibold text-ink group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors truncate">
                                         {email}
                                     </span>
                                     <span className="p-1.5 rounded-sm bg-canvas border border-hairline text-muted group-hover:text-ink shrink-0 transition-colors">
                                         {copied ? (
-                                            <Check className="w-3.5 h-3.5 text-orange-500" />
+                                            <Check className="w-3.5 h-3.5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
                                         ) : (
-                                            <Copy className="w-3.5 h-3.5" />
+                                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                                         )}
                                     </span>
                                 </button>
                                 {copied && (
-                                    <p className="font-mono text-[10px] text-orange-600 dark:text-orange-400 mt-1.5 flex items-center gap-1 font-semibold animate-in fade-in duration-150">
-                                        <span>✓</span> COPIED TO CLIPBOARD // READY TO PASTE
+                                    <p className="font-mono text-xs text-orange-700 dark:text-orange-400 mt-1.5 flex items-center gap-1 font-semibold animate-in fade-in duration-150">
+                                        <span>✓</span> Copied to clipboard
                                     </p>
                                 )}
                             </div>
@@ -89,8 +89,8 @@ export const Contact = () => {
 
                             {/* Channels Section */}
                             <div className="pt-4 border-t border-hairline space-y-2">
-                                <span className="font-mono text-[10px] uppercase text-dim tracking-widest block">
-                                    DIRECT MESSAGING & REPOSITORIES //
+                                <span className="font-mono text-xs uppercase text-dim tracking-wider block">
+                                    Links
                                 </span>
                                 <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                                     {contactSocials.map((item) => {
@@ -105,11 +105,11 @@ export const Contact = () => {
                                                 title={`${item.name}: ${item.handle}`}
                                                 className="flex items-center justify-between p-2.5 bg-paper border border-hairline hover:border-hairline-strong rounded-sm text-muted hover:text-ink transition-colors group"
                                             >
-                                                <span className="flex items-center gap-1.5 text-[11px] truncate">
-                                                    <IconComponent className="w-3 h-3 text-orange-500 shrink-0" />
+                                                <span className="flex items-center gap-1.5 text-xs truncate">
+                                                    <IconComponent className="w-3.5 h-3.5 text-orange-700 dark:text-orange-400 shrink-0" aria-hidden="true" />
                                                     <span className="truncate">{item.name}</span>
                                                 </span>
-                                                <ArrowUpRight className="w-2.5 h-2.5 text-dim group-hover:text-ink shrink-0" />
+                                                <ArrowUpRight className="w-3 h-3 text-dim group-hover:text-ink shrink-0" aria-hidden="true" />
                                             </a>
                                         );
                                     })}

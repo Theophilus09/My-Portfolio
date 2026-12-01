@@ -29,7 +29,7 @@ export const Hero = () => {
                 <div className="lg:col-span-7 space-y-6 text-left">
                     {/* Availability line */}
                     <div className="inline-flex items-center gap-2 font-mono text-xs text-muted border border-hairline px-3 py-1.5 bg-canvas rounded-sm">
-                        <span className="w-2 h-2 bg-orange-500 rounded-none inline-block shrink-0" aria-hidden="true" />
+                        <span className="w-2 h-2 bg-orange-700 dark:bg-orange-500 rounded-none inline-block shrink-0" aria-hidden="true" />
                         <span className="text-ink font-medium">
                             Available for full-time roles, remote or Lagos (hybrid/on-site)
                         </span>
@@ -52,10 +52,10 @@ export const Hero = () => {
                         {/* Primary Button */}
                         <a
                             href="#projects"
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm group"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-orange-700 hover:bg-orange-800 dark:bg-orange-500 dark:hover:bg-orange-400 text-white dark:text-[#0E0E0C] font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm group"
                         >
                             <span>View Projects</span>
-                            <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
+                            <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
                         </a>
 
                         {/* Secondary Button */}
@@ -67,7 +67,7 @@ export const Hero = () => {
                             className="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-hairline-strong hover:border-ink bg-canvas hover:bg-canvas-subtle text-ink font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
                             title="Download Theophilus Taiwo Ajibade CV (PDF)"
                         >
-                            <FileDown className="w-3.5 h-3.5 text-orange-500" />
+                            <FileDown className="w-3.5 h-3.5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
                             <span>Download CV</span>
                         </a>
                     </div>
@@ -75,8 +75,8 @@ export const Hero = () => {
                     {/* Socials Row Below */}
                     <div className="pt-6 border-t border-hairline">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
-                            <span className="text-[10px] text-dim uppercase tracking-widest mr-1">
-                                CHANNELS //
+                            <span className="text-xs text-dim uppercase tracking-widest mr-1">
+                                LINKS //
                             </span>
                             {socialChannels.map((item) => {
                                 const IconComponent = item.icon;
@@ -114,8 +114,10 @@ export const Hero = () => {
                                 <div className="relative aspect-[4/5] bg-paper overflow-hidden border border-hairline rounded-sm">
                                     {!imageError ? (
                                         <img
-                                            src="/images/Profile.png.JPG"
+                                            src="/images/profile.webp"
                                             alt="Theophilus Taiwo Ajibade"
+                                            width={800}
+                                            height={1208}
                                             onError={() => setImageError(true)}
                                             className="w-full h-full object-cover object-center filter grayscale contrast-[1.08] hover:grayscale-0 transition-all duration-500"
                                         />

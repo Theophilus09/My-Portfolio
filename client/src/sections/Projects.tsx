@@ -30,9 +30,13 @@ export const Projects = () => {
             />
 
             {/* Underlined Monospace Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8 pb-3 mb-8 border-b border-hairline font-mono text-xs uppercase tracking-wider">
-                <span className="text-dim text-[11px] hidden sm:inline select-none">
-                    FILTER BY SPEC //
+            <div
+                role="group"
+                aria-label="Filter projects by category"
+                className="flex flex-wrap items-center gap-6 sm:gap-8 pb-3 mb-8 border-b border-hairline font-mono text-xs uppercase tracking-wider"
+            >
+                <span className="text-dim text-xs hidden sm:inline select-none">
+                    FILTER //
                 </span>
                 {FILTER_TABS.map((tab) => {
                     const isActive = activeTab === tab.value;
@@ -46,17 +50,18 @@ export const Projects = () => {
                             key={tab.value}
                             onClick={() => setActiveTab(tab.value)}
                             type="button"
+                            aria-pressed={isActive}
                             className={`pb-2.5 transition-all text-xs flex items-center gap-1.5 cursor-pointer border-b-2 -mb-[13px] ${
                                 isActive
-                                    ? 'border-orange-500 text-ink font-semibold'
+                                    ? 'border-orange-700 dark:border-orange-500 text-ink font-semibold'
                                     : 'border-transparent text-muted hover:text-ink'
                             }`}
                         >
                             <span>{tab.label}</span>
                             <span
-                                className={`text-[10px] px-1 py-0.2 rounded-sm ${
+                                className={`text-xs px-1 py-0.2 rounded-sm ${
                                     isActive
-                                        ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold'
+                                        ? 'bg-orange-700/10 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400 font-bold'
                                         : 'text-dim'
                                 }`}
                             >
@@ -74,17 +79,17 @@ export const Projects = () => {
                 ))}
             </div>
 
-            {/* Technical Footer Note */}
+            {/* Footer Note */}
             <div className="mt-12 p-4 bg-canvas border border-hairline rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-muted">
                 <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-orange-500 inline-block" />
-                    <span>Have custom architecture requirements or need a full source walkthrough?</span>
+                    <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 inline-block" aria-hidden="true" />
+                    <span>Want to discuss any of these projects or walk through the code?</span>
                 </div>
                 <a
                     href="#contact"
-                    className="text-ink hover:text-orange-500 font-semibold underline decoration-hairline-strong underline-offset-4"
+                    className="text-ink hover:text-orange-700 dark:hover:text-orange-400 font-semibold underline decoration-hairline-strong underline-offset-4"
                 >
-                    Request technical demo ↗
+                    Get in touch ↗
                 </a>
             </div>
         </section>

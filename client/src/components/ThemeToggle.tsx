@@ -31,12 +31,12 @@ export const ThemeToggle = () => {
             type="button"
             aria-label={isDark ? 'Switch to light drafting paper mode' : 'Switch to dark drawing board mode'}
             title={isDark ? 'Light drafting paper' : 'Dark drawing board'}
-            className="p-2 rounded-sm border border-hairline hover:border-hairline-strong bg-canvas/60 hover:bg-canvas text-ink transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 cursor-pointer"
+            className="p-2 rounded-sm border border-hairline hover:border-hairline-strong bg-canvas/60 hover:bg-canvas text-ink transition-colors focus-visible:outline-2 focus-visible:outline-orange-700 dark:focus-visible:outline-orange-400 cursor-pointer"
         >
             {isDark ? (
-                <Sun className="w-4 h-4 text-orange-400 hover:rotate-45 transition-transform" />
+                <Sun className="w-4 h-4 text-orange-400 hover:rotate-45 transition-transform" aria-hidden="true" />
             ) : (
-                <Moon className="w-4 h-4 text-orange-600 hover:-rotate-12 transition-transform" />
+                <Moon className="w-4 h-4 text-orange-700 hover:-rotate-12 transition-transform" aria-hidden="true" />
             )}
         </button>
     );

@@ -16,7 +16,7 @@ export const DimensionLine: React.FC<DimensionLineProps> = ({
         return (
             <div
                 aria-hidden="true"
-                className={`flex items-center gap-1 font-mono text-[9px] text-dim select-none tracking-wider ${className}`}
+                className={`flex items-center gap-1 font-mono text-xs text-dim select-none tracking-wider ${className}`}
             >
                 <span className="w-1.5 h-1.5 border-l border-t border-dim rotate-[-45deg] inline-block -mr-0.5" />
                 <span className="h-px bg-hairline-strong flex-1" />
@@ -32,7 +32,7 @@ export const DimensionLine: React.FC<DimensionLineProps> = ({
     return (
         <div
             aria-hidden="true"
-            className={`flex flex-col items-center gap-1 font-mono text-[9px] text-dim select-none tracking-wider ${className}`}
+            className={`flex flex-col items-center gap-1 font-mono text-xs text-dim select-none tracking-wider ${className}`}
         >
             <span className="w-1.5 h-1.5 border-l border-t border-dim rotate-[45deg] inline-block -mb-0.5" />
             <span className="w-px bg-hairline-strong flex-1" />

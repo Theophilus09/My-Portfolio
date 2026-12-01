@@ -12,28 +12,28 @@ export const CornerMarks: React.FC<CornerMarksProps> = ({ className = '', childr
             {/* Top-Left Registration Mark */}
             <span
                 aria-hidden="true"
-                className="absolute -top-1.5 -left-1.5 font-mono text-[10px] text-dim select-none pointer-events-none"
+                className="absolute -top-1.5 -left-1.5 font-mono text-xs text-dim select-none pointer-events-none"
             >
                 +
             </span>
             {/* Top-Right Registration Mark */}
             <span
                 aria-hidden="true"
-                className="absolute -top-1.5 -right-1.5 font-mono text-[10px] text-dim select-none pointer-events-none"
+                className="absolute -top-1.5 -right-1.5 font-mono text-xs text-dim select-none pointer-events-none"
             >
                 +
             </span>
             {/* Bottom-Left Registration Mark */}
             <span
                 aria-hidden="true"
-                className="absolute -bottom-1.5 -left-1.5 font-mono text-[10px] text-dim select-none pointer-events-none"
+                className="absolute -bottom-1.5 -left-1.5 font-mono text-xs text-dim select-none pointer-events-none"
             >
                 +
             </span>
             {/* Bottom-Right Registration Mark */}
             <span
                 aria-hidden="true"
-                className="absolute -bottom-1.5 -right-1.5 font-mono text-[10px] text-dim select-none pointer-events-none"
+                className="absolute -bottom-1.5 -right-1.5 font-mono text-xs text-dim select-none pointer-events-none"
             >
                 +
             </span>

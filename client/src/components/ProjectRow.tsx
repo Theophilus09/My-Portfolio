@@ -40,8 +40,8 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                     }`}
                 >
                     {/* Identification / Number Header */}
-                    <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider select-none">
-                        <span className="text-orange-500 font-bold">
+                    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider select-none">
+                        <span className="text-orange-700 dark:text-orange-400 font-bold">
                             FIG. {project.number}
                         </span>
                         <span className="text-dim">//</span>
@@ -49,7 +49,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                             {project.category}
                         </span>
                         {project.featured && (
-                            <span className="text-[10px] text-orange-600 dark:text-orange-400 font-semibold">
+                            <span className="text-xs text-orange-700 dark:text-orange-400 font-semibold">
                                 [FEATURED]
                             </span>
                         )}
@@ -90,13 +90,13 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                     {/* What I Built - Engineering Bullet Points */}
                     <div className="p-3.5 bg-canvas rounded-sm border border-hairline space-y-2">
                         <p className="font-mono text-xs uppercase tracking-wider font-semibold text-ink flex items-center gap-1.5">
-                            <span className="w-1 h-1 bg-orange-500 rounded-none inline-block" />
+                            <span className="w-1.5 h-1.5 bg-orange-700 dark:bg-orange-500 rounded-none inline-block" aria-hidden="true" />
                             WHAT I BUILT
                         </p>
                         <ul className="space-y-1.5 font-sans text-xs text-muted">
                             {project.whatIBuilt.map((point, ptIdx) => (
                                 <li key={ptIdx} className="flex items-start gap-2">
-                                    <Check className="w-3.5 h-3.5 text-orange-500 shrink-0 mt-0.5" />
+                                    <Check className="w-3.5 h-3.5 text-orange-700 dark:text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
                                     <span>{point}</span>
                                 </li>
                             ))}
@@ -122,10 +122,11 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({ project, index }) => {
                                 href={project.liveUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
+                                aria-label={`Open ${project.title} live preview`}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-orange-700 hover:bg-orange-800 dark:bg-orange-500 dark:hover:bg-orange-400 text-white dark:text-[#0E0E0C] font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
                             >
                                 <span>Live Preview</span>
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
                         )}
 

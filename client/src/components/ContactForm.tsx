@@ -84,9 +84,9 @@ export const ContactForm = () => {
                 <div>
                     <label
                         htmlFor="name"
-                        className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                        className="block font-mono text-xs uppercase tracking-wider text-muted mb-1 font-semibold"
                     >
-                        01. Your Name <span className="text-orange-500">*</span>
+                        01. Your Name <span className="text-orange-700 dark:text-orange-400">*</span>
                     </label>
                     <input
                         id="name"
@@ -95,7 +95,7 @@ export const ContactForm = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Johnson"
-                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-700 dark:focus:border-orange-500 focus:ring-1 focus:ring-orange-700 dark:focus:ring-orange-500 transition-colors"
                     />
                 </div>
 
@@ -103,9 +103,9 @@ export const ContactForm = () => {
                 <div>
                     <label
                         htmlFor="email"
-                        className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                        className="block font-mono text-xs uppercase tracking-wider text-muted mb-1 font-semibold"
                     >
-                        02. Email Address <span className="text-orange-500">*</span>
+                        02. Email Address <span className="text-orange-700 dark:text-orange-400">*</span>
                     </label>
                     <input
                         id="email"
@@ -114,7 +114,7 @@ export const ContactForm = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. alex@company.com"
-                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-700 dark:focus:border-orange-500 focus:ring-1 focus:ring-orange-700 dark:focus:ring-orange-500 transition-colors"
                     />
                 </div>
             </div>
@@ -123,9 +123,9 @@ export const ContactForm = () => {
             <div>
                 <label
                     htmlFor="subject"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1 font-semibold"
+                    className="block font-mono text-xs uppercase tracking-wider text-muted mb-1 font-semibold"
                 >
-                    03. Subject Line <span className="text-orange-500">*</span>
+                    03. Subject Line <span className="text-orange-700 dark:text-orange-400">*</span>
                 </label>
                 <input
                     id="subject"
@@ -133,8 +133,8 @@ export const ContactForm = () => {
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Frontend Engineering Opportunity / Contract"
-                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
+                    placeholder="e.g. Role inquiry or project question"
+                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-700 dark:focus:border-orange-500 focus:ring-1 focus:ring-orange-700 dark:focus:ring-orange-500 transition-colors"
                 />
             </div>
 
@@ -144,7 +144,7 @@ export const ContactForm = () => {
                     htmlFor="message"
                     className="block font-mono text-xs uppercase tracking-wider text-muted mb-1 font-semibold"
                 >
-                    04. Message <span className="text-orange-500">*</span>
+                    04. Message <span className="text-orange-700 dark:text-orange-400">*</span>
                 </label>
                 <textarea
                     id="message"
@@ -153,7 +153,7 @@ export const ContactForm = () => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Write your message here..."
-                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-sm bg-paper border border-hairline-strong text-ink placeholder-dim text-sm font-sans focus:outline-none focus:border-orange-700 dark:focus:border-orange-500 focus:ring-1 focus:ring-orange-700 dark:focus:ring-orange-500 transition-colors resize-none"
                 />
             </div>
 
@@ -161,9 +161,9 @@ export const ContactForm = () => {
             {status === 'success' && (
                 <div
                     role="alert"
-                    className="p-3.5 rounded-sm bg-canvas border border-orange-500/50 flex items-start gap-3 text-ink text-xs font-mono"
+                    className="p-3.5 rounded-sm bg-canvas border border-orange-700/50 dark:border-orange-500/50 flex items-start gap-3 text-ink text-xs font-mono"
                 >
-                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-orange-700 dark:text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                         <strong className="block text-ink font-semibold">Message sent</strong>
                         <span className="text-muted font-sans text-xs">
@@ -177,11 +177,11 @@ export const ContactForm = () => {
             {status === 'error' && (
                 <div
                     role="alert"
-                    className="p-3.5 rounded-sm bg-canvas border border-red-500/60 flex items-start gap-3 text-ink text-xs font-mono"
+                    className="p-3.5 rounded-sm bg-canvas border border-red-600/60 flex items-start gap-3 text-ink text-xs font-mono"
                 >
-                    <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                        <strong className="block text-red-600 dark:text-red-400 font-semibold">Could not send message</strong>
+                        <strong className="block text-red-700 dark:text-red-400 font-semibold">Could not send message</strong>
                         <span className="text-muted font-sans text-xs">{errorMessage}</span>
                     </div>
                 </div>
@@ -191,17 +191,17 @@ export const ContactForm = () => {
             <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:cursor-not-allowed shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-orange-700 hover:bg-orange-800 dark:bg-orange-500 dark:hover:bg-orange-400 disabled:opacity-50 text-white dark:text-[#0E0E0C] font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:cursor-not-allowed shadow-sm"
             >
                 {status === 'loading' ? (
                     <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                         <span>Sending...</span>
                     </>
                 ) : (
                     <>
                         <span>Send message</span>
-                        <Send className="w-3.5 h-3.5" />
+                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                 )}
             </button>
