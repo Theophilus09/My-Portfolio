@@ -4,61 +4,37 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: "class",
   theme: {
     screens: {
-      sm: "640px",
+      sm: "560px",
       md: "768px",
+      bento: "860px",
       lg: "1024px",
-      nav: "1100px", // Breakpoint for collapsing desktop navigation
       xl: "1280px",
-      "2xl": "1536px",
     },
     extend: {
       colors: {
-        paper: "var(--bg-paper)",
-        canvas: "var(--bg-canvas)",
-        "canvas-subtle": "var(--bg-canvas-subtle)",
-        ink: "var(--text-ink)",
-        muted: "var(--text-muted)",
-        dim: "var(--text-dim)",
-        hairline: "var(--border-hairline)",
-        "hairline-strong": "var(--border-hairline-strong)",
-        orange: {
-          50: "#FFF5F0",
-          100: "#FFE8DC",
-          200: "#FFCBB5",
-          300: "#FFA888",
-          400: "#FF7D4F",
-          500: "#FF5A1F", // Safety orange accent
-          600: "#E64409",
-          700: "#B83303",
-          800: "#8F2906",
-          900: "#752409",
+        bg: "#0E1116",
+        card: "#171B22",
+        "card-hover": "#1E242E",
+        border: "#262C36",
+        ink: "#F2F4F7",
+        muted: "#B6BDC8",
+        lime: {
+          DEFAULT: "#C6F432",
+          hover: "#D4F95B",
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '-apple-system', 'sans-serif'],
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Space Grotesk"', "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
       },
       borderRadius: {
-        DEFAULT: "4px",
-        sm: "2px",
-        md: "6px",
-        lg: "8px",
-      },
-      boxShadow: {
-        hairline: "0 0 0 1px var(--border-hairline)",
-        "hairline-strong": "0 0 0 1px var(--border-hairline-strong)",
-        elevation: "0 2px 8px -2px rgba(20, 17, 15, 0.08)",
-        "elevation-dark": "0 2px 8px -2px rgba(0, 0, 0, 0.5)",
-      },
-      letterSpacing: {
-        widest: "0.2em",
-        blueprint: "0.15em",
+        card: "20px",
+        media: "12px",
+        btn: "10px",
       },
     },
   },
   plugins: [],
-}
+};

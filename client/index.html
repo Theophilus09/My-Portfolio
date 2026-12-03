@@ -13,8 +13,7 @@
   <meta name="keywords"
     content="Theophilus Taiwo Ajibade, Frontend Developer, Full-Stack Developer, React, TypeScript, JavaScript, Tailwind CSS, Node.js, Express, MongoDB Atlas, Supabase, REST APIs, Lagos" />
   <meta name="author" content="Theophilus Taiwo Ajibade" />
-  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0E0E0C" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0E1116" />
   <link rel="canonical" href="https://theophilus-ajibade.vercel.app/" />
 
   <!-- Open Graph / Facebook / LinkedIn -->
@@ -39,31 +38,10 @@
   <meta property="twitter:image" content="https://theophilus-ajibade.vercel.app/og-image.jpg" />
   <meta name="google-site-verification" content="xG2WeX90-BBJ6OMIABwHN-UxAX64DWw4SJSh04vzo4k" />
 
-  <!-- Favicon & Google Fonts (Space Grotesk, Inter, JetBrains Mono) -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet" />
-
-  <!-- Inline Script to prevent theme flashing on load -->
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 
-<body class="bg-paper text-ink antialiased font-sans transition-colors duration-200 selection:bg-orange-500/20 selection:text-orange-700 dark:selection:text-orange-300">
+<body class="bg-bg text-ink antialiased font-sans selection:bg-lime selection:text-bg">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
