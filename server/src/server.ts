@@ -1,3 +1,4 @@
+// server/src/server.ts
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -8,37 +9,41 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Permissive CORS configuration for portfolio contact API
+// Trust Render / reverse proxy so express-rate-limit identifies client IPs accurately
+app.set('trust proxy', 1);
+
+const extraOrigins = (process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:4173',
     'https://theophilus-ajibade.vercel.app',
-    ...(process.env.CLIENT_ORIGIN ? [process.env.CLIENT_ORIGIN] : [])
+    ...extraOrigins,
 ];
 
 const corsOptions: cors.CorsOptions = {
     origin: (origin, callback) => {
-        // Allow server-to-server or requests without origin (like curl, Postman)
+        // Allow non-browser server-to-server requests (e.g. health checks, curl)
         if (!origin) return callback(null, true);
 
-        // Allow any .vercel.app preview deployment or matched origin
-        if (allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+        if (allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
 
-        return callback(null, true); // Fallback: allow request
+        return callback(null, false);
     },
     methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true,
-    optionsSuccessStatus: 200
+    allowedHeaders: ['Content-Type'],
+    optionsSuccessStatus: 200,
 };
 
 app.use(cors(corsOptions));
-// Handle preflight explicitly
 app.options('*', cors(corsOptions));
 
-app.use(express.json());
+app.use(express.json({ limit: '16kb' }));
 
 // Health check endpoint
 app.get('/health', (_req, res) => {
@@ -49,5 +54,5 @@ app.get('/health', (_req, res) => {
 app.use('/api/contact', contactRoutes);
 
 app.listen(PORT, () => {
-    console.log(`🚀 Portfolio backend running on port ${PORT}`);
+    console.log(`Portfolio backend running on port ${PORT}`);
 });

@@ -9,10 +9,7 @@ export interface SocialLinks {
     github: string;
     linkedin: string;
     twitter: string;
-    whatsapp: string;
-    telegram: string;
-    instagram: string;
-    email?: string;
+    email: string;
 }
 
 export interface LinksConfig {
@@ -24,11 +21,8 @@ export const links: LinksConfig = {
     resumeUrl: '/Theophilus_Taiwo_Ajibade_CV.pdf',
     socials: {
         github: 'https://github.com/Theophilus09',
-        linkedin: 'https://www.linkedin.com/in/theophilus-ajibade',
+        linkedin: 'https://www.linkedin.com/in/theophilus-ajibade-022040348',
         twitter: 'https://x.com/TheoAjibade44',
-        whatsapp: 'https://wa.me/2348120271910',
-        telegram: 'https://t.me/+2348120271910',
-        instagram: 'https://instagram.com/ajibade_theophilus',
         email: 'mailto:ajibadetheophilus217@gmail.com',
     },
 };

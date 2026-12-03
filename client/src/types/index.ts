@@ -1,12 +1,14 @@
 // client/src/types/index.ts
 
-export type ProjectCategory = 'All' | 'React' | 'Frontend' | 'Open Source';
+export type ProjectCategory = 'All' | 'Full-Stack' | 'Frontend' | 'Open Source';
 
 export interface Project {
     id: string;
     number: string; // e.g. "01", "02"
     title: string;
     description: string;
+    problem?: string;
+    hardestPart?: string;
     whatIBuilt: string[];
     category: ProjectCategory;
     tags: string[];
@@ -19,11 +21,7 @@ export interface Project {
 
 export interface SkillCategory {
     title: string;
-    description?: string;
-    skills: {
-        name: string;
-        detail?: string;
-    }[];
+    skills: string[];
 }
 
 export interface Experience {

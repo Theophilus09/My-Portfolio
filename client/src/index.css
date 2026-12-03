@@ -3,92 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg-paper: #F4F1EA;
-    --bg-canvas: #ECE8DF;
-    --bg-canvas-subtle: #E3DDD2;
-    --text-ink: #14110F;
-    --text-muted: #5E5851;
-    --text-dim: #8E877E;
-    --border-hairline: rgba(20, 17, 15, 0.12);
-    --border-hairline-strong: rgba(20, 17, 15, 0.3);
-    --grid-color: rgba(20, 17, 15, 0.045);
-    --grid-accent: rgba(20, 17, 15, 0.08);
-  }
-
-  .dark {
-    --bg-paper: #0E0E0C;
-    --bg-canvas: #161613;
-    --bg-canvas-subtle: #1F1E1A;
-    --text-ink: #EDEAE4;
-    --text-muted: #9E9890;
-    --text-dim: #68625B;
-    --border-hairline: rgba(237, 234, 228, 0.12);
-    --border-hairline-strong: rgba(237, 234, 228, 0.28);
-    --grid-color: rgba(237, 234, 228, 0.035);
-    --grid-accent: rgba(237, 234, 228, 0.065);
-  }
-
   html {
     scroll-behavior: smooth;
+    background-color: #0E1116;
+    color: #F2F4F7;
   }
 
   body {
-    background-color: var(--bg-paper);
-    color: var(--text-ink);
+    background-color: #0E1116;
+    color: #F2F4F7;
     min-height: 100vh;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  /* Ensure anchor targets clear the sticky header */
   section[id],
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 2rem;
   }
 
-  /* Accessible focus indicators */
   :focus-visible {
-    outline: 2px solid #FF5A1F;
+    outline: 2px solid #C6F432;
     outline-offset: 2px;
   }
 
-  /* Drafting Blueprint Grid */
-  .bg-blueprint-grid {
-    background-size: 24px 24px;
-    background-image: 
-      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  }
-
-  .bg-blueprint-grid-dense {
-    background-size: 12px 12px;
-    background-image: 
-      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  }
-
-  .bg-blueprint-dots {
-    background-size: 20px 20px;
-    background-image: radial-gradient(var(--grid-accent) 1px, transparent 1px);
-  }
-
-  /* Custom Slim Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--bg-paper);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border-hairline-strong);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
+  /* Ensure dark focus ring is clearly visible on lime surfaces */
+  .bg-lime :focus-visible,
+  .bg-lime:focus-visible {
+    outline: 2px solid #0E1116;
+    outline-offset: 2px;
   }
 }
 
-/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
